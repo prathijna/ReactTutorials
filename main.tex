@@ -1,0 +1,223 @@
+%-------------------------
+% Resume in Latex - ATS-Friendly Article Class (2 Pages)
+% FINAL ROBUST VERSION - Education Structure Fixed
+% Author: Kalyan Koppula
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+% Required Packages
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+
+% Adjust Spacing (Relaxed for 2 pages)
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\setlength{\itemsep}{1pt} % Added space between items
+\setlength{\parskip}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins (slightly less aggressive margins for readability)
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.4in}
+\addtolength{\textwidth}{1.09in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting - Using titlerule for the lines under headings
+\titleformat{\section}{
+  \vspace{4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{2pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+	{#1 \vspace{1pt}}
+  }
+}
+
+% Command for subtle emphasis - Redefined to remove italics as requested
+\newcommand{\emphkw}[1]{#1}
+
+% Education/Experience Subheading - Removed \textit for flat look
+\newcommand{\resumeSubheading}[4]{
+  \vspace{3pt}\item
+	\begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+  	\textbf{#1} & \textbf{\small #2} \\
+  	\small#3 & \small #4 \\
+	\end{tabular*}\vspace{-3pt} 
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+	\item
+	\begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+  	\small\textbf{#1} & \textbf{\small #2}\\
+	\end{tabular*}\vspace{-2pt} 
+}
+
+% Tech Stack - Removed \textit for flat look
+\newcommand{\resumeProjectTech}[1]{
+    \small Tech Stack: #1\vspace{-5pt} 
+}
+
+
+\renewcommand\labelitemi{\(\vcenter{\hbox{\tiny\)\bullet\(}}\)}
+\renewcommand\labelitemii{\(\vcenter{\hbox{\tiny\)\bullet\(}}\)}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, nosep, itemsep=0pt] \vspace{0pt}} 
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+	{\Huge \scshape Kalyan Koppula} \\ \vspace{3pt}
+	{\large \textbf{Senior Frontend Developer}} \\ \vspace{3pt}
+	\small
+    \raisebox{-0.1\height}\faMapMarker\ Pune, India ~ | ~
+    \raisebox{-0.1\height}\faPhone\ +91-9848085814 ~ | ~
+	\href{mailto:kalyan.plmr@gmail.com}{\raisebox{-0.2\height}\faEnvelope\  \underline{kalyan.plmr@gmail.com}} ~ | ~
+	\href{https://github.com/Kalyan-Koppula}{\raisebox{-0.2\height}\faGithub\ \underline{GitHub}} ~ | ~
+	\href{https://www.linkedin.com/in/kalyan-koppula/}{\raisebox{-0.2\height}\faLinkedin\ \underline{LinkedIn}}
+	\vspace{-8pt}
+\end{center}
+
+%-----------PROFESSIONAL SUMMARY-----------
+\section{Professional Summary}
+\small \textbf{Senior Frontend Developer} with 4+ years building high-performance, large-scale web platforms across Fintech and Healthcare. Deep expertise in \textbf{React, Next.js}, and micro-frontend architecture (Module Federation), with a proven record of owning products end-to-end -- architecture, UX, and full-stack delivery -- including AI-integrated features via the \textbf{Anthropic Claude API}. Skilled in performance engineering (Core Web Vitals, ISR, Redis), technical SEO/AEO, and security compliance (SAST/DAST/VAPT).
+\vspace{-4pt}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    % --- HILABS EXPERIENCE ---
+    \resumeSubheading
+  	{SDE II (Frontend), HiLabs}{\textbf{Jan 2026 -- Present}}
+  	{Product Engineering \& Frontend Consultant}{Pune, India}
+  	\resumeItemListStart
+        \resumeItem{Sole owner of product, UX, and full-stack architecture for the internal \textbf{Admin Portal} (no dedicated PM/designer) -- shipped 5 production modules (Seating, Employee, Inventory, Flight, Attendance) end-to-end; integrated \textbf{Anthropic Claude API} for LLM-based bill parsing and a \textbf{Microsoft Teams Bot} for feedback/OTP collection.}
+        \resumeItem{Acted as an internal consultant to re-architect a monolithic 20-screen Roster Automation application into 3 decoupled micro-frontends using \textbf{Vite Module Federation}, improving build performance and parallelizing squad deployment cycles.}
+        \resumeItem{Engineered the \href{https://www.hilabs.com/}{HiLabs website}'s transition from SSG to \textbf{On-Demand ISR} via Strapi webhooks and a centralized \textbf{Redis} cache (rate limiting + multi-pod sharing), cutting content propagation from \textasciitilde2 days to under 2 minutes and hardening against spam/abuse.}
+        \resumeItem{Built a Strapi-integrated \textbf{preview environment} enabling editors to view live-rendered draft pages without a lower-environment deployment, reducing page review turnaround from 1 day to under an hour.}
+        \resumeItem{Architected a video processing pipeline using \textbf{ffmpeg} and a custom Strapi plugin for \href{https://www.hilabs.com/our-solutions/mcheck-roster-automation}{product-page} videos, implementing chunked \textbf{HLS} delivery with 2-tier adaptive bitrate streaming (ABR) -- reducing file sizes by 50\%+ and cutting playback start time by \textasciitilde30\%.}
+        \resumeItem{Remediated rate-limiting, form-validation, and file-upload vulnerabilities flagged in a \textbf{VAPT} audit, bringing the platform to a full security pass.}
+        \resumeItem{Rebuilt Book-a-Demo and Contact Us pages using Strapi \textbf{dynamic zones} and led a full product-page redesign, enabling marketing to independently publish per-product landing pages and cutting page turnaround from 1 week to 1 day.}
+        \resumeItem{Built growth infrastructure -- a multi-provider analytics stack (GTM, ZoomInfo, CSP-governed pixel tracking) and an \textbf{A/B testing} platform for homepage experiments -- giving marketing self-serve visibility into behavior and conversion.}
+        \resumeItem{Improved technical SEO/\textbf{AEO} by shipping \href{https://www.hilabs.com/llms.txt}{llms.txt}, markdown rendering, JSON-LD, and dynamic sitemaps sitewide, alongside React hydration optimizations that lifted Time to Interactive (TTI) by 30\%.}
+        \resumeItem{Developed a high-performance B2B Contract AI POC featuring a WebWorker-based PDF highlighter with \textbf{IndexedDB} client-side caching to ensure responsive document analysis without blocking the main thread.}
+	\resumeItemListEnd
+
+    % --- HSBC SENIOR SE (Restored format and content) ---
+    \resumeSubheading
+  	{Senior Software Engineer, HSBC Software Development India}{\textbf{May 2025 -- Jan 2026}}
+  	{Commercial Banking System Modernization \& UI POD Lead}{Pune, India}
+  	\resumeItemListStart
+        \resumeItem{Spearheaded the Angular-to-React modernization of a data-intensive commercial deal management system, defining architectural strategy, governance, and tooling standards for a cross-functional team of 10+ developers.}
+        \resumeItem{Defined low-level design and implemented core components for performance, including selecting \textbf{AgGrid} for high-volume data handling, \textbf{Zustand} for localized micro-frontend state, and modern SCSS modules for enforcing component styling isolation.}
+        \resumeItem{Implemented comprehensive \textbf{Observability} (OpenTelemetry, Splunk logging, audit logging, user journey tracking) in the UI, which reduced production defect analysis and root-cause downtime by over 50\%.}
+        \resumeItem{Developed a specialized \textbf{ExpressJS API utility} running Playwright test suites on the cloud for automated QA, plus a Full-Stack Source Map Resolver to decode minified production files back to original source.}
+        \resumeItem{Acted as the team's \textbf{Security Champion}, proactively advising on and implementing fixes for vulnerabilities identified by SAST and DAST scanning, consistently ensuring application compliance.}
+        \resumeItem{Functioned as the UI POD Lead for M\&S Bank Landing Pages, overseeing development, complex production support, and maintaining quality metrics (Sonar coverage consistently above 80\%).}
+	\resumeItemListEnd
+
+    % --- HSBC SE (Restored format and content) ---
+    \resumeSubheading
+  	{Software Engineer, HSBC Software Development India}{\textbf{August 2022 -- May 2025}}
+  	{Personal Banking Customer Management \& Internal Tools}{Pune, India}
+  	\resumeItemListStart
+        \resumeItem{Led the development and delivery for two core micro-frontends of the customer management and enquiry system used by UK contact center staff, managing the complete SDLC from inception to rollout.}
+        \resumeItem{Solely designed and built the internal \textbf{Survey Synapse (Full-Stack)} application using React + NestJS, providing end-to-end functionality for form creation, response, analysis, and secure authentication.}
+        \resumeItem{Managed micro-frontend project onboarding, including setting up CI/CD pipelines (Jenkins/GitHub Actions), implementing Sonar quality gates, and integrating SAST/DAST security scans.}
+        \resumeItem{Reduced the core application bundle size from 40MB to 30MB and optimized the build configuration using Webpack to ensure proper IE11 browser compatibility and accessibility compliance.}
+        \resumeItem{Recognized with \textbf{Star Performer Q4 2024} and multiple PAT on the back awards for outstanding leadership, critical production support, and consistent high-quality delivery.}
+	\resumeItemListEnd
+  \resumeSubHeadingListEnd
+\vspace{-15pt}
+
+%-----------PERSONAL PROJECTS-----------
+\section{Select Full-Stack Projects}
+\resumeSubHeadingListStart
+    \resumeProjectHeading
+        {Lendflow - Mobile-First FinTech Platform}{}
+    \resumeProjectTech{React, ShadCN, Redux, NestJS, Drizzle, AWS, SQL}
+        \resumeItemListStart
+            \resumeItem{Full-stack microloan and collateral management system designed for mobile-first operation, handling customer onboarding, loan tracking, EMI collections, and detailed analysis.}
+            \resumeItem{Engineered a high-security backend using \textbf{NestJS} and Drizzle ORM to implement robust, multi-tenant Role-Based Access Control (RBAC) across all core features.}
+        \resumeItemListEnd
+    \resumeProjectHeading
+        {Bodhak - Advanced Content Management System}{}
+    \resumeProjectTech{React, ShadCN, Zustand, Tiptap, ESBuild WASM, Hono, Cloudflare}
+        \resumeItemListStart
+            \resumeItem{A full-stack WYSIWYG CMS featuring a custom Tiptap editor wrapper with specialized support for Mermaid JS diagrams, advanced document formatting, and live in-browser code sandboxing via \textbf{ESBuild WASM}.}
+            \resumeItem{Built with a fast, modern backend using \textbf{Hono} on Cloudflare, implementing a comprehensive admin portal and Role-Based Access for document creation and deletion.}
+        \resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-15pt}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+	\small{\item{
+	\textbf{Frontend/Core} : React (4 Yrs), TypeScript, JavaScript, Zustand, Next.js, Redux, React-Router, SCSS/Sass Modules, HTML5, CSS3 \\
+	\textbf{Full Stack} : NestJS, ExpressJS, Hono, Node.js, Drizzle ORM, SQL, RESTful API Design, Microservices \\
+	\textbf{Architecture/Tooling} : Micro-frontends (Vite, Module Federation, Single SPA), Strapi (Headless CMS), Redis, IndexedDB, Monorepos, AgGrid, Webpack, Vite, Design Patterns \\
+	\textbf{AI/Automation} : Anthropic Claude API (LLM Integration), Microsoft Teams Bot Framework, Prompt Engineering \\
+	\textbf{Growth/Analytics} : Google Tag Manager (GTM), ZoomInfo, HubSpot, A/B Testing, CSP Policy Management \\
+	\textbf{Media/Performance} : ffmpeg, HLS Adaptive Bitrate Streaming, Core Web Vitals, SEO/AEO (JSON-LD, Sitemaps) \\
+    \textbf{DevOps/Quality} : OpenTelemetry, Splunk, Jenkins, GitHub Actions, SonarQube, Jest, Vitest, Enzyme, Playwright, SAST, DAST, VAPT, AWS, Cloudflare \\
+	}}
+\end{itemize}
+\vspace{-15pt}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+	\resumeSubheading
+  	{Vellore Institute of Technology (VIT), Vellore}{\textbf{March 2022}}
+  	{B.Tech in Electronics and Communication Eng. (IoT and Sensors specialization)}{CGPA: 9.54/10.0} 
+    \resumeItemListStart
+        \resumeItem{Graduated with Second Rank among 350 students.}
+    \resumeItemListEnd
+  \resumeSubHeadingListEnd
+\vspace{-15pt}
+
+%-----------AWARDS & LEADERSHIP-----------
+\section{Leadership \& Recognition}
+  \resumeItemListStart
+        \resumeItem{\textbf{Star Performer Award} (HiLabs, Jun 2026): Recognized for outstanding contributions to the HiLabs website platform, spanning performance engineering, security, and growth infrastructure.}
+        \resumeItem{\textbf{Star Performer Award} (HSBC, Q4 2024): Recognized for exceptional leadership and high-quality delivery across critical M\&S/UKSCM transformation projects.}
+        \resumeItem{Security Champion: Proactively advised on and enforced security best practices; achieved 7+ Orange Belts and 20 total belts in Secure Code Warrior (web security expertise).}
+        \resumeItem{Production Excellence: Multiple PAT on the back awards for consistently resolving critical production issues, supporting mass rollout deliveries, and maintaining high AI Dashboard scores.}
+  \resumeItemListEnd
+\vspace{-6pt}
+
+\end{document}
