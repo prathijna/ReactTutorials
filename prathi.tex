@@ -1,0 +1,184 @@
+% filepath: prathi.tex
+%-------------------------
+% Resume in Latex - ATS-Friendly Article Class (2 Pages)
+% Author: Prathijna D S
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+% Required Packages
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+
+% Adjust Spacing
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.4in}
+\addtolength{\textwidth}{1.09in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{2pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+  {#1 \vspace{1pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{3pt}\item
+  \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & \textbf{\small #2} \\
+    \small#3 & \small #4 \\
+  \end{tabular*}\vspace{-3pt}
+}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, nosep, itemsep=0pt] \vspace{0pt}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+  {\Huge \scshape Prathijna D S} \\ \vspace{3pt}
+  {\large \textbf{Senior Frontend Engineer}} \\ \vspace{3pt}
+  \small
+    \raisebox{-0.1\height}\faMapMarker\ Pune, India ~ | ~
+    \raisebox{-0.1\height}\faPhone\ +91-9481452578 ~ | ~
+  \href{mailto:prathijnadshetty@gmail.com}{\raisebox{-0.2\height}\faEnvelope\ \underline{prathijnadshetty@gmail.com}} ~ | ~
+  \href{https://github.com/prathijna}{\raisebox{-0.2\height}\faGithub\ \underline{GitHub}} ~ | ~
+  \href{https://www.linkedin.com/in/prathijna-d-shetty/}{\raisebox{-0.2\height}\faLinkedin\ \underline{LinkedIn}}
+  \vspace{-8pt}
+\end{center}
+
+%-----------PROFESSIONAL SUMMARY-----------
+\section{Professional Summary}
+\small \textbf{Senior Frontend Engineer} with 3.5+ years of experience designing, developing, testing, and supporting scalable, high-performance \textbf{React + TypeScript} applications for global and retail banking. Strong expertise in \textbf{Redux Toolkit}, AG Grid, micro-frontend architecture, and \textbf{Node.js/Express}, with a focus on code quality through \textbf{Jest, React Testing Library, Playwright}, SonarQube quality gates, and CI/CD automation. Skilled in performance optimization, accessibility, web security (SAST/DAST), production support, and \textbf{AI-assisted engineering} (GitHub Copilot, Claude, custom agents), with experience mentoring and onboarding engineers.
+\vspace{-4pt}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    % --- HSBC SENIOR SE ---
+    \resumeSubheading
+    {Senior Software Engineer, HSBC Technology India}{\textbf{August 2025 -- Present}}
+    {Global Banking -- Debt Capital Markets (DCM) Order Book Platform}{Pune, India}
+    \resumeItemListStart
+        \resumeItem{Owned a \textbf{micro-frontend} within the DCM Order Book platform and built multiple screens using \textbf{React 18, TypeScript, Redux Toolkit, and AG Grid}, used by syndicate and sales bankers to manage bond orders; delivered UI for multiple epics from scratch, consistently meeting sprint commitments.}
+        \resumeItem{Engineered a \textbf{real-time deal tracking} feature using \textbf{Redux} for complex state management, significantly reducing bankers' deal processing time and improving operational efficiency.}
+        \resumeItem{Led a \textbf{performance optimization} initiative by refactoring core data-handling and grid filtering logic -- \textbf{memoization}, batched row-height updates, viewport-scoped cell refreshes, and stable filter callbacks -- decreasing initial page load time by \textbf{20\%}.}
+        \resumeItem{Built an \textbf{automation platform using Node.js and Express.js}, integrated into the \textbf{CI/CD pipeline}, that automatically triggers \textbf{Playwright} browser automation test suites on every UAT deployment -- enabling early defect detection and improving production stability across multiple regions and services.}
+        \resumeItem{Integrated the \textbf{Sanity Pack into the release scheduler pipeline} with backend and database support, improving workflow efficiency and release readiness.}
+        \resumeItem{Set up \textbf{SonarQube} quality monitoring, \textbf{Jest} coverage thresholds, and pre-commit quality checks, then packaged these workflows as a reusable \textbf{AI agent} that other developers on the team use to raise test coverage and keep code quality consistent.}
+        \resumeItem{Resolved \textbf{accessibility} issues across internal and external applications to secure production release approval.}
+        \resumeItem{Drove \textbf{AI adoption} as an early adopter of GitHub Copilot and Claude -- building developer and PVT agents and reusable skills, and exploring a local \textbf{Jira MCP server} integration to improve delivery speed.}
+        \resumeItem{Provided proactive \textbf{UAT and production support}, monitoring \textbf{AppDynamics}, event dashboards, and logs to perform root-cause analysis and unblock testers and business users; supported peer teams with Sonar setup and \textbf{Jenkins} troubleshooting.}
+        \resumeItem{Mentored and onboarded new engineers (environment setup, KT, release guidance) and authored documentation and blogs on AI-assisted frontend development, Sonar coverage, and Sanity Pack usage.}
+  \resumeItemListEnd
+
+    % --- HSBC SE ---
+    \resumeSubheading
+    {Software Engineer, HSBC Technology India}{\textbf{February 2024 -- August 2025}}
+    {Wealth \& Personal Banking -- UK Retail Banking Landing Pages}{Pune, India}
+    \resumeItemListStart
+        \resumeItem{Led the migration of a legacy frontend codebase to a modern \textbf{Common UI component library}, improving accessibility, design consistency, and user satisfaction in line with organizational UX standards.}
+        \resumeItem{Built reusable, strongly typed \textbf{React + TypeScript} components and responsive pages for UK retail banking landing pages, ensuring cross-browser compatibility.}
+        \resumeItem{Contributed to the successful \textbf{Q1 delivery of the UK migration project}, recognized with the Star Performer Award for high-impact contributions.}
+        \resumeItem{Resolved \textbf{critical production defects} and supported mass rollout deliveries in the UK SCM program through debugging and root-cause analysis.}
+        \resumeItem{Remediated vulnerabilities flagged by \textbf{SAST/DAST} scans and maintained code quality through peer code reviews and unit testing with \textbf{Jest and React Testing Library}.}
+        \resumeItem{Participated in the \textbf{hiring process}, including technical interviews and candidate evaluations, to build a high-performing engineering team.}
+  \resumeItemListEnd
+
+    % --- HSBC TRAINEE ---
+    \resumeSubheading
+    {Trainee Software Engineer, HSBC Technology India}{\textbf{August 2023 -- February 2024}}
+    {Wealth \& Personal Banking -- UK Retail Banking Landing Pages}{Pune, India}
+    \resumeItemListStart
+        \resumeItem{Took ownership of test automation and quality metrics, increasing \textbf{Jest} test coverage from 24\% to over 52\%, improving reliability and maintainability of the application.}
+        \resumeItem{Proactively resolved pre-production defects while managing end-to-end onboarding for 10 new team members.}
+        \resumeItem{Supported \textbf{browser compatibility} for the production application across both \textbf{Internet Explorer 11 and Chrome}.}
+  \resumeItemListEnd
+  \resumeSubHeadingListEnd
+\vspace{-15pt}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+  \textbf{Frontend/Core} : React (3+ Yrs), TypeScript, JavaScript (ES6+), React Hooks, Redux Toolkit, Redux, React Router, AG Grid, HTML5, CSS3, SCSS, LESS, PostCSS \\
+  \textbf{Testing/Quality} : Jest, React Testing Library, Playwright, Cucumber, Vitest, Enzyme, SonarQube, Husky \\
+  \textbf{Performance} : Chrome DevTools, React Profiler, Lighthouse, Code Splitting, Lazy Loading, Memoization \\
+  \textbf{Backend/APIs} : Node.js, Express.js, REST, SQL, Zod \\
+  \textbf{Architecture/Tooling} : Micro-frontends, Reusable Component Libraries, Webpack, Babel, Vite, ESBuild \\
+  \textbf{DevOps/Monitoring} : Jenkins, GitHub Actions, CI/CD, AWS, Git, Bitbucket, AppDynamics, Cyberflows \\
+  \textbf{Security/Accessibility} : SAST, DAST, Secure Code Warrior, WCAG, ARIA, Cross-browser Compatibility \\
+  \textbf{AI/Automation} : GitHub Copilot, Claude, Custom AI Agents \& Skills, MCP, Prompt Engineering \\
+  }}
+\end{itemize}
+\vspace{-15pt}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+  \resumeSubheading
+    {Mangalore Institute of Technology \& Engineering (MITE), Mangalore}{\textbf{August 2019 -- June 2023}}
+    {B.Tech in Computer Science and Engineering}{CGPA: 9.42/10.0}
+    \resumeItemListStart
+        \resumeItem{Graduated with University Second Rank among 200 students.}
+    \resumeItemListEnd
+  \resumeSubHeadingListEnd
+\vspace{-15pt}
+
+%-----------AWARDS & LEADERSHIP-----------
+\section{Leadership \& Recognition}
+  \resumeItemListStart
+        \resumeItem{\textbf{Star Performer Award} (HSBC): Recognized for outstanding performance and leadership, with high-impact contributions to the successful Q1 delivery of the UK migration project.}
+        \resumeItem{\textbf{Pat On The Back Award} (HSBC): Recognized for resolving critical defects and driving successful mass rollout deliveries in the UK SCM program.}
+        \resumeItem{\textbf{Security Champion}: Achieved 5+ Orange Belts and 15+ total belts in Secure Code Warrior, demonstrating knowledge of web security vulnerabilities across multiple languages.}
+        \resumeItem{\textbf{Mentorship \& Hiring}: Onboarded 10+ engineers and conducted technical interviews to strengthen team engineering standards.}
+  \resumeItemListEnd
+\vspace{-6pt}
+
+\end{document}

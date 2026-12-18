@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Offline React frontend interview recall cards and practice timer.">
+  <title>Frontend Interview Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="questions.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#practice">Skip to practice</a>
+  <header class="hero">
+    <div class="eyebrow">REACT · TYPESCRIPT · WEB FUNDAMENTALS</div>
+    <h1>Know it. Build it.<br><span>Explain it.</span></h1>
+    <p>A focused interview lab for 3 years of experience and broader mid-level ownership. Recall first. Reveal second. Rate honestly.</p>
+    <div class="tags"><span>Offline · no account</span><span>No external requests</span><span>P0 → P2 priorities</span></div>
+  </header>
+  <main>
+    <section aria-label="Your recall progress" class="metrics">
+      <div><strong id="total">0</strong><span>Recall questions</span></div>
+      <div><strong id="reviewed">0</strong><span>Reviewed</span></div>
+      <div><strong id="confident">0</strong><span>Self-rated confident</span></div>
+      <div><strong id="needs-work">0</strong><span>Unseen or needs work</span></div>
+    </section>
+    <div class="layout">
+      <section id="practice" class="panel" aria-labelledby="practice-title">
+        <div class="section-heading"><div><span class="eyebrow">01 / ACTIVE RECALL</span><h2 id="practice-title">The question desk</h2></div><button id="mock" type="button" class="secondary">Start 10-question mock</button></div>
+        <div class="filters">
+          <label>Topic<select id="topic"><option value="">All topics</option></select></label>
+          <label>Priority<select id="priority"><option value="">All priorities</option><option value="P0">P0 · essentials</option><option value="P1">P1 · depth</option><option value="P2">P2 · role-specific</option></select></label>
+          <label>Review set<select id="scope"><option value="all">All questions</option><option value="weak">Unseen / needs work</option><option value="due">Due for review</option><option value="unseen">Unseen only</option></select></label>
+          <label class="search">Search<input id="search" type="search" placeholder="Try closures, conflict, accessibility…" autocomplete="off"></label>
+        </div>
+        <p id="position" class="muted" aria-live="polite"></p>
+        <article id="card">
+          <div class="card-tags"><span id="card-priority" class="badge"></span><span id="card-topic"></span><span id="card-rating" class="muted"></span></div>
+          <h3 id="question" tabindex="-1"></h3>
+          <p class="muted">Say a 60–90 second answer: definition → example → trade-off → application.</p>
+          <button id="reveal" type="button" aria-expanded="false" aria-controls="answer-panel">Reveal answer</button>
+          <section id="answer-panel" class="answer" hidden>
+            <h4>What a strong answer covers</h4><p id="answer"></p>
+            <h4>Interviewer follow-up</h4><p id="follow-up"></p>
+            <fieldset><legend>How did you do without looking?</legend><div class="rating-buttons"><button type="button" data-rating="missed" class="secondary">Missed · 1 day</button><button type="button" data-rating="developing" class="secondary">With hints · 3 days</button><button type="button" data-rating="confident">Independent · 7 days</button></div></fieldset>
+          </section>
+        </article>
+        <p id="empty" hidden>No matching questions. Change the topic, priority or review filter.</p>
+        <div class="navigation"><button id="previous" type="button" class="secondary">← Previous</button><button id="next" type="button">Next question →</button></div>
+        <p id="feedback" class="muted" role="status"></p>
+      </section>
+      <aside>
+        <section class="panel" aria-labelledby="timer-title">
+          <span class="eyebrow">02 / TIMEBOX</span><h2 id="timer-title">Practice, under pressure</h2>
+          <label>Session length<select id="duration"><option value="15">15 min · quick recall</option><option value="45">45 min · technical round</option><option value="60" selected>60 min · core build</option><option value="90">90 min · build + tests</option></select></label>
+          <div id="clock" class="clock" role="timer" aria-label="Practice time remaining">60:00</div>
+          <div class="timer-buttons"><button type="button" id="start-timer">Start timer</button><button type="button" id="reset-timer" class="secondary">Reset</button></div>
+          <p id="timer-status" class="muted" role="status">Timer is independent of question mode. No session is submitted automatically.</p>
+          <ol class="steps"><li><strong>5 min</strong> Clarify requirements</li><li><strong>5 min</strong> State and component design</li><li><strong>30 min</strong> Working core</li><li><strong>12 min</strong> Errors, keyboard, tests</li><li><strong>8 min</strong> Demonstrate and discuss</li></ol>
+        </section>
+        <section class="panel" aria-labelledby="gate-title">
+          <span class="eyebrow">03 / READINESS</span><h2 id="gate-title">Evidence beats confidence</h2>
+          <ul class="checklist"><li>Two independent timed builds</li><li>Tested JS utilities and edge cases</li><li>One measured debugging exercise</li><li>Two genuine project contributions</li><li>Two scored mocks, with no major gaps</li></ul>
+          <p class="muted">These are preparation goals, not a hiring score or a ₹20 LPA guarantee. State your actual experience.</p>
+          <a href="../FINAL-REVISION.md">Open the complete Markdown guide ↗</a>
+        </section>
+      </aside>
+    </div>
+    <section class="panel storage" aria-labelledby="storage-title">
+      <div><h2 id="storage-title">Your progress stays here</h2><p class="muted">Saved in this browser when storage is available. File-page storage varies by browser/path; export before moving files or clearing storage. No private work data belongs in this tool.</p><p id="storage-status" role="status"></p></div>
+      <div class="storage-buttons"><button type="button" id="export" class="secondary">Export progress</button><button type="button" id="clear" class="danger">Clear saved progress</button></div>
+    </section>
+  </main>
+  <footer>Interview preparation, not interview assistance. Use the tool before a round, not secretly during one. <span>Reviewed September 2026.</span></footer>
+  <noscript>This tool needs JavaScript enabled. The Markdown guide and question bank can still be read without it.</noscript>
+</body>
+</html>
