@@ -13,21 +13,21 @@ Back to the [index](README.md).
 | # | Question | Repeats |
 |---|---|---|
 | R1 | `useState` vs `useRef` | +1 |
-| R2 | How `useEffect` works, and class lifecycle methods | +2 |
-| R3 | What `useCallback` does and when it is useful | +4 |
-| R4 | When `useMemo` helps and when it is overhead | +4 |
+| R2 | How `useEffect` works, and class lifecycle methods | +3 |
+| R3 | What `useCallback` does and when it is useful | +5 |
+| R4 | When `useMemo` helps and when it is overhead | +5 |
 | R5 | Tracking the previous value of a prop | +1 |
 | R6 | Props and prop drilling | +3 |
-| R7 | Context API vs Redux | +6 |
+| R7 | Context API vs Redux | +7 |
 | R8 | Why a Context update re-renders every consumer | +1 |
 | R9 | Persisting Redux state after a refresh | |
 | R10 | Where server data should live | +1 |
-| R11 | A list of 10,000 rows lags while typing | +2 |
+| R11 | A list of 10,000 rows lags while typing | +5 |
 | R12 | Debounce or `useDeferredValue` | +1 |
-| R13 | What to measure to prove a fix worked | +2 |
-| R14 | Form validation in React | |
+| R13 | What to measure to prove a fix worked | +3 |
+| R14 | Form validation in React | +1 |
 | R15 | How React Hook Form simplifies forms | |
-| R16 | How SSR works, SSR vs CSR, Next.js optimisation | +2 |
+| R16 | How SSR works, SSR vs CSR, Next.js optimisation | +4 |
 
 ---
 
@@ -128,7 +128,7 @@ const addThreeRight = () => {
 
 ---
 
-### [+2] R2. How does `useEffect` work? How did class components handle lifecycle methods?
+### [+3] R2. How does `useEffect` work? How did class components handle lifecycle methods?
 
 **Say this:** "`useEffect` lets a component synchronise with something outside React,
 such as a network request, a subscription or a timer. The effect runs after React has
@@ -246,7 +246,7 @@ useEffect(() => {
 
 ---
 
-### [+4] R3. What does `useCallback` do, and when is it useful?
+### [+5] R3. What does `useCallback` do, and when is it useful?
 
 **Say this:** "A function written inside a component is a new function object on every
 render. `useCallback` gives me the same function reference between renders until its
@@ -316,7 +316,7 @@ Type in the input and watch the console. Each keystroke logs only
 
 ---
 
-### [+4] R4. When does `useMemo` help, and when is it just overhead?
+### [+5] R4. When does `useMemo` help, and when is it just overhead?
 
 **Say this:** "`useMemo` caches the result of a calculation between renders until its
 dependencies change. It helps in two cases: the calculation is measurably slow, like
@@ -450,7 +450,7 @@ function Avatar() {
 
 ---
 
-### [+6] R7. Context API vs Redux: what are the differences?
+### [+7] R7. Context API vs Redux: what are the differences?
 
 Asked as: "Context API vs. Redux: what are their differences?", "Context vs Redux: what
 changes once many components share the state?"
@@ -515,6 +515,32 @@ function AddToCart({ item }: { item: CartItem }) {
 - **Do you still need Redux today?** Often not. A query library for server data plus
   Context or a small store for client state covers many apps. Redux earns its place in
   large apps with complex client-side state and many contributors.
+
+**Redux Toolkit vs Zustand vs Context API: when would you use each?**
+
+| | Context API | Zustand | Redux Toolkit |
+|---|---|---|---|
+| What it is | A built-in way to pass a value down the tree | A small store that you read with a hook | A full state container with conventions |
+| Re-renders | Every consumer, on any change | Only components whose selected value changed | Only components whose selected value changed |
+| Setup | None | One `create` call, no provider | A store, slices and a provider |
+| DevTools and middleware | No | Optional | Built in |
+| Server data | Use a query library | Use a query library | RTK Query is included |
+| Choose it when | A few values that rarely change: theme, user, language | Shared client state without ceremony, in a small or medium app | A large app with many developers, complex updates, and a need for one strict pattern |
+
+```tsx
+// Zustand: a store is a hook. A component re-renders only when the value it selects changes.
+const useCartStore = create<CartState>(set => ({
+  items: [],
+  add: item => set(state => ({ items: [...state.items, item] })),
+}));
+
+function CartBadge() {
+  const count = useCartStore(state => state.items.length);
+  return <span>{count}</span>;
+}
+```
+
+The Zustand snippet follows its documentation and was not run here.
 
 ---
 
@@ -745,7 +771,7 @@ const activePlayers = useMemo(() => data?.filter(player => player.active) ?? [],
 
 ---
 
-### [+2] R11. A list of 10,000 rows lags while typing. What do you check first?
+### [+5] R11. A list of 10,000 rows lags while typing. What do you check first?
 
 **Say this:** "First I confirm the cause instead of guessing. I record the typing in the
 React DevTools Profiler and look at which components render on each keystroke and how
@@ -898,7 +924,7 @@ useEffect(() => {
 
 ---
 
-### [+2] R13. What would you measure to prove a fix worked?
+### [+3] R13. What would you measure to prove a fix worked?
 
 **Say this:** "I measure the same user action before and after, on a production build,
 with CPU throttling, and I report numbers. In the lab I use the React Profiler for commit
@@ -950,7 +976,7 @@ onINP(metric => sendToAnalytics(metric.name, metric.value));
 
 ---
 
-### R14. How do you implement form validation in React?
+### [+1] R14. How do you implement form validation in React?
 
 **Say this:** "For a small form I use controlled inputs with the values in state. I
 validate with a pure function that takes the values and returns an errors object, and I
@@ -1166,7 +1192,7 @@ const form = useForm<FormValues>({ resolver: zodResolver(schema) });
 
 ---
 
-### [+2] R16. How does Server-Side Rendering work? SSR vs CSR, and how do you optimise a Next.js app?
+### [+4] R16. How does Server-Side Rendering work? SSR vs CSR, and how do you optimise a Next.js app?
 
 Asked as: "How does Server-Side Rendering (SSR) work?", "Next.js: SSR vs CSR and
 application optimization".

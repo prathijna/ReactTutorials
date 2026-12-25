@@ -22,6 +22,7 @@ Back to the [index](README.md). First coding page: [04-coding-questions.md](04-c
 | C16 | File explorer: move a folder with its children | +1 |
 | C17 | Reusable typed API hook used in two components | +2 |
 | C18 | Debugging task: find the bugs in a component | +1 |
+| C19 | Data table with 10,000 rows, sorting and filtering | |
 
 At the end: how to practise machine coding in two days.
 
@@ -1269,6 +1270,217 @@ export default function App() {
 
 ---
 
+### C19. Build a data table that handles 10,000 rows with sorting and filtering
+
+Asked as: "Walk me through how you would build a performant data table that handles
+10,000 rows with sorting and filtering". The write-up says it tests frontend performance,
+virtualisation and component architecture, and suggests starting from what should feel
+fast to the user.
+
+**Clarify first**
+
+- Is all the data already in the browser, or does the server page, sort and filter it?
+  (10,000 small rows are fine in the browser. At 1 lakh or more, do it on the server.)
+- Which columns sort, and on what does the filter match?
+- Does the user need selection, editing, or export? Is a paginated table acceptable?
+
+**What should feel fast**
+
+- Typing in the filter must never lag.
+- A click on a column header should re-sort without a visible pause.
+- Scrolling must stay smooth.
+
+**Approach**
+
+1. State is only what the user controls: the filter text, the sort column and direction,
+   and the scroll position.
+2. The rows on screen are derived with `useMemo`: filter first, so there are fewer rows
+   to sort, then sort a copy.
+3. `useDeferredValue` on the filter keeps the input responsive while the table catches
+   up.
+4. Only the rows near the viewport are rendered. Two spacer rows keep the scrollbar the
+   right size, so it stays a real `<table>`.
+5. `aria-sort` on the headers and `aria-rowcount` and `aria-rowindex` on the rows tell
+   assistive technology the real size and order.
+
+```tsx
+// File: DataTable.tsx
+import { useDeferredValue, useMemo, useRef, useState } from 'react';
+
+type Player = { id: number; name: string; city: string; chips: number };
+type SortKey = 'name' | 'city' | 'chips';
+type Sort = { key: SortKey; direction: 'ascending' | 'descending' };
+
+const CITIES = ['Pune', 'Delhi', 'Goa', 'Mumbai', 'Chennai'];
+const PLAYERS: Player[] = Array.from({ length: 10_000 }, (_, index) => ({
+  id: index + 1,
+  name: `Player ${index + 1}`,
+  city: CITIES[index % CITIES.length],
+  chips: (index * 7919) % 10_000,
+}));
+const COLUMNS: Array<{ key: SortKey; label: string }> = [
+  { key: 'name', label: 'Name' },
+  { key: 'city', label: 'City' },
+  { key: 'chips', label: 'Chips' },
+];
+
+const ROW_HEIGHT = 32;
+const VIEW_HEIGHT = 320;
+const EXTRA_ROWS = 5;                                        // rendered above and below the viewport
+const WINDOW_SIZE = Math.ceil(VIEW_HEIGHT / ROW_HEIGHT) + EXTRA_ROWS * 2;
+const collator = new Intl.Collator(undefined, { numeric: true });   // created once. "Player 2" sorts before "Player 10".
+
+function compare(a: Player, b: Player, key: SortKey) {
+  return key === 'chips' ? a.chips - b.chips : collator.compare(a[key], b[key]);
+}
+
+export function DataTable({ rows = PLAYERS }: { rows?: Player[] }) {
+  const [filter, setFilter] = useState('');
+  const [sort, setSort] = useState<Sort>({ key: 'name', direction: 'ascending' });
+  const [scrollTop, setScrollTop] = useState(0);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const deferredFilter = useDeferredValue(filter);           // typing stays responsive while the table catches up
+
+  // Derived, never stored: filter first, then sort a copy
+  const visibleRows = useMemo(() => {
+    const text = deferredFilter.trim().toLowerCase();
+    const filtered = text
+      ? rows.filter(row => row.name.toLowerCase().includes(text) || row.city.toLowerCase().includes(text))
+      : rows;
+    const sign = sort.direction === 'ascending' ? 1 : -1;
+    return [...filtered].sort((a, b) => sign * compare(a, b, sort.key) || a.id - b.id);   // the id breaks ties
+  }, [rows, deferredFilter, sort]);
+
+  // Only the rows near the viewport are rendered
+  const lastStart = Math.max(0, visibleRows.length - WINDOW_SIZE);
+  const first = Math.min(lastStart, Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - EXTRA_ROWS));
+  const windowRows = visibleRows.slice(first, first + WINDOW_SIZE);
+  const rowsAfter = visibleRows.length - first - windowRows.length;
+
+  const backToTop = () => {
+    setScrollTop(0);
+    if (scrollerRef.current) scrollerRef.current.scrollTop = 0;
+  };
+
+  const toggleSort = (key: SortKey) => {
+    setSort(current =>
+      current.key === key
+        ? { key, direction: current.direction === 'ascending' ? 'descending' : 'ascending' }
+        : { key, direction: 'ascending' },
+    );
+    backToTop();
+  };
+
+  return (
+    <section>
+      <label htmlFor="table-filter">Filter by name or city</label>{' '}
+      <input
+        id="table-filter"
+        type="search"
+        value={filter}
+        onChange={event => {
+          setFilter(event.target.value);
+          backToTop();
+        }}
+      />
+      <p role="status">
+        {visibleRows.length} of {rows.length} players{filter !== deferredFilter ? ' (updating…)' : ''}
+      </p>
+      <div
+        ref={scrollerRef}
+        onScroll={event => setScrollTop(event.currentTarget.scrollTop)}
+        style={{ height: VIEW_HEIGHT, overflowY: 'auto', border: '1px solid #999' }}
+      >
+        <table aria-rowcount={visibleRows.length + 1} style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <thead>
+            <tr aria-rowindex={1}>
+              {COLUMNS.map(column => (
+                <th
+                  key={column.key}
+                  scope="col"
+                  aria-sort={sort.key === column.key ? sort.direction : 'none'}
+                  style={{ position: 'sticky', top: 0, background: 'white', textAlign: 'left' }}
+                >
+                  <button type="button" onClick={() => toggleSort(column.key)}>
+                    {column.label}
+                    {sort.key === column.key ? ` (${sort.direction})` : ''}
+                  </button>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {first > 0 && (
+              <tr aria-hidden="true" style={{ height: first * ROW_HEIGHT }}>
+                <td colSpan={COLUMNS.length} />
+              </tr>
+            )}
+            {windowRows.map((row, index) => (
+              <tr key={row.id} aria-rowindex={first + index + 2} style={{ height: ROW_HEIGHT }}>
+                <td>{row.name}</td>
+                <td>{row.city}</td>
+                <td>{row.chips}</td>
+              </tr>
+            ))}
+            {rowsAfter > 0 && (
+              <tr aria-hidden="true" style={{ height: rowsAfter * ROW_HEIGHT }}>
+                <td colSpan={COLUMNS.length} />
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+      {visibleRows.length === 0 && <p>No players match "{deferredFilter}".</p>}
+    </section>
+  );
+}
+
+export default function App() {
+  return (
+    <main>
+      <h1>Players</h1>
+      <DataTable />
+    </main>
+  );
+}
+```
+
+Inspect the table in DevTools: it holds 20 data rows, not 10,000.
+
+**Edge cases and follow-ups**
+
+- **Why is the sorted list not in state?** It can be calculated from the rows, the filter
+  and the sort. Storing it would create a second copy that can go out of date.
+- **Why copy before sorting?** `sort` changes the array in place, and `rows` is a prop.
+- **Why filter before sorting?** Sorting is the expensive step, so it should work on as
+  few rows as possible.
+- **Why one shared `Intl.Collator`?** `localeCompare` sets up locale rules on every call.
+  A collator created once is much faster across the tens of thousands of comparisons in
+  one sort.
+- **The user is scrolled far down and then filters.** The list becomes short. The start
+  of the window is clamped, and the scroll position is reset on every filter or sort
+  change.
+- **Server-side instead.** Sort, filter and page become request parameters. Debounce the
+  filter, cancel the previous request, keep the old rows visible while loading, and put
+  the sort and filter in the URL.
+- **1 lakh rows in the browser.** Sorting starts to block the main thread. Move it to a
+  Web Worker, or use the server.
+- **Rows with different heights** need measuring. Use a library such as TanStack Virtual
+  together with TanStack Table.
+- **Row selection.** Keep a `Set` of selected ids, not flags inside the rows, so
+  selection survives sorting and filtering.
+- **Many columns.** Virtualise columns too, and let the user hide columns.
+- **Is a table the right UI at all?** Pagination with 50 rows per page is simpler and
+  fully accessible. Offer it if the product allows.
+- **How do you prove it is fast?** Record typing and sorting in the Performance panel
+  with CPU throttling, and check for long tasks and INP.
+
+Related: [R11](02-react-hooks-state-performance.md) for the simpler virtual list,
+[R36](08-react-more.md) for keyboard and screen reader support, and
+[W6](09-web-apis-and-production.md) for 1 lakh records from an API.
+
+---
+
 ## How to practise machine coding
 
 Two of the write-ups were advice on preparing for a machine-coding round. In short: do
@@ -1307,5 +1519,5 @@ More timed exercises with rubrics: [machine-coding](../machine-coding/README.md)
 
 ---
 
-Next: [System design](system-design/README.md)
+Next: [React: effects, forms and scenarios](11-react-effects-forms-and-scenarios.md)
 

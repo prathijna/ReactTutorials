@@ -14,7 +14,7 @@ Back to the [index](README.md).
 |---|---|---|
 | P1 | A challenging production issue, and defending your project decisions | +3 |
 | P2 | Debugging a production error that never shows in the console | +1 |
-| P3 | Why React applications use `.env` files | |
+| P3 | Why React applications use `.env` files | +1 |
 | P4 | Building responsive layouts | +1 |
 | P5 | Folder structure | +1 |
 | P6 | TypeScript vs JavaScript | +1 |
@@ -232,7 +232,7 @@ and the error is reported. Click "Fix the data" and then "Try again" to recover.
 
 ---
 
-### P3. Why do React applications use `.env` files?
+### [+1] P3. Why do React applications use `.env` files?
 
 **Say this:** "They keep configuration that changes between environments out of the code:
 the API base URL, feature flags, analytics ids. The same code can then run in
@@ -292,6 +292,12 @@ Number(env.VITE_PAGE_SIZE) + 5;          // 25
   startup, or values injected into `index.html` by the server.
 - **A secret was committed by mistake.** Removing the file is not enough, because it
   stays in Git history. Rotate the key.
+- **Next.js: `.env.local` vs `.env.production`.** Next.js loads `.env.production` for
+  `next build` and `next start`, and `.env.development` for `next dev`. `.env.local` is
+  loaded in both, overrides them, and is meant for values specific to your machine, so
+  it is not committed. Real environment variables set on the server win over every file.
+  Only names starting with `NEXT_PUBLIC_` reach the browser, and they are fixed into the
+  bundle at build time. Everything else is available on the server only.
 - **Type safety.** Declare the variables in an `ImportMetaEnv` interface so a typo in the
   name is a compile error.
 

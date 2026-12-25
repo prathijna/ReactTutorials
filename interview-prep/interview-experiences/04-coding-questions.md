@@ -19,14 +19,14 @@ Every block that starts with `// File:` is a complete file with a default `App` 
 | # | Question | Repeats |
 |---|---|---|
 | C1 | OTP input with auto-focus and keyboard navigation | |
-| C2 | Search box: debounce, cancel, and stop old responses overwriting new ones | +6 |
+| C2 | Search box: debounce, cancel, and stop old responses overwriting new ones | +7 |
 | C3 | Fetch an API with React + TypeScript and show it in a table | +5 |
-| C4 | Instagram-style infinite scroll | +1 |
+| C4 | Instagram-style infinite scroll | +3 |
 | C5 | Write `debounce` and `throttle` | +7 |
 | C6 | `usePrevious`: track the previous value of a prop | +1 |
 | C7 | API client that refreshes the token when several requests fail at once | +3 |
-| C8 | Optimistic update with rollback | +2 |
-| C9 | Protected routes and role-based access | +2 |
+| C8 | Optimistic update with rollback | +3 |
+| C9 | Protected routes and role-based access | +3 |
 
 ---
 
@@ -173,7 +173,7 @@ export default function App() {
 
 ---
 
-### [+6] C2. Search box: prevent unnecessary API calls and stop an old response overwriting a new one
+### [+7] C2. Search box: prevent unnecessary API calls and stop an old response overwriting a new one
 
 Asked as: "How do you prevent unnecessary API calls while typing in a search box?", "A
 user types `anu` and then `annu`. The response for `anu` arrives last. How do you stop it
@@ -489,7 +489,7 @@ export default function App() {
 
 ---
 
-### [+1] C4. Implement Instagram-style infinite scrolling
+### [+3] C4. Implement Instagram-style infinite scrolling
 
 **Clarify first**
 
@@ -931,7 +931,7 @@ api.interceptors.response.use(
 
 ---
 
-### [+2] C8. Optimistic update with rollback
+### [+3] C8. Optimistic update with rollback
 
 Asked as: "How do you roll back an optimistic update that fails?"
 
@@ -1063,7 +1063,7 @@ const mutation = useMutation({
 
 ---
 
-### [+2] C9. Protected routes and role-based access (RBAC)
+### [+3] C9. Protected routes and role-based access (RBAC)
 
 Asked as: "How do protected routes handle unauthenticated users?", "How would you
 implement Role-Based Access Control in React?", "How should the UI update when a user's

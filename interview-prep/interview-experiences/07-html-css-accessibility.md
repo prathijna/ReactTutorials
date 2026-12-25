@@ -25,7 +25,8 @@ Back to the [index](README.md).
 | H11 | What is CSS isolation? | |
 | H12 | Adaptive vs responsive web pages | |
 | H13 | What is Tailwind CSS, and why is it popular? | |
-| H14 | Accessibility: WCAG, ARIA, and making a React app accessible | +3 |
+| H14 | Accessibility: WCAG, ARIA, and making a React app accessible | +4 |
+| H15 | A CSS animation is janky on mobile devices | |
 
 ---
 
@@ -703,7 +704,7 @@ function Button({ children, ...props }: ComponentProps<'button'>) {
 
 ---
 
-### [+3] H14. Accessibility: what is WCAG, what are ARIA attributes, and how do you make a React app accessible?
+### [+4] H14. Accessibility: what is WCAG, what are ARIA attributes, and how do you make a React app accessible?
 
 Asked as: "How do you make a web page accessible (a11y)?", "How have you implemented
 accessibility features in a web application?", "What is WCAG? Why is accessibility
@@ -833,6 +834,108 @@ function PlayerForm({ error, onRemove }: { error?: string; onRemove: () => void 
 An accessible autocomplete is in [P8](05-project-typescript-accessibility.md), an
 accessible virtual list in [R36](08-react-more.md), and accessibility across a large
 application in [system design D13](system-design/03-architecture-questions.md).
+
+---
+
+### H15. A CSS animation is janky on mobile devices. How do you identify and fix the issue?
+
+**Say this:** "Jank means dropped frames. At 60 frames a second the browser has about 16
+milliseconds for each frame, and a phone is several times slower than my laptop. First I
+find where the time goes: I connect the real phone to DevTools, or throttle the CPU, and
+record the animation in the Performance panel. It shows whether each frame is spent in
+layout, in paint or in JavaScript. The most common cause is animating a property that
+forces layout or paint on every frame, such as `width`, `height`, `top`, `left` or
+`box-shadow`. The fix is to animate only `transform` and `opacity`, which the compositor
+can do on the GPU without layout or paint. After that I reduce what has to be painted,
+keep JavaScript out of the animation, and respect `prefers-reduced-motion`."
+
+| Property being animated | What the browser redoes each frame | Cost |
+|---|---|---|
+| `width`, `height`, `top`, `left`, `margin`, `padding`, `font-size` | Layout, then paint, then composite | Highest |
+| `color`, `background`, `box-shadow`, `border-radius` | Paint, then composite | Medium |
+| `transform`, `opacity` | Composite only | Lowest |
+
+```css
+/* Janky: `left` changes layout on every frame */
+.drawer { position: absolute; left: -300px; transition: left 300ms; }
+.drawer.open { left: 0; }
+
+/* Smooth: `transform` is handled by the compositor */
+.drawer { transform: translateX(-100%); transition: transform 300ms ease-out; }
+.drawer.open { transform: translateX(0); }
+
+/* Animating a shadow repaints every frame. Fade in a layer that already has the shadow instead. */
+.card { position: relative; }
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 12px 24px rgb(0 0 0 / 0.3);
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.card:hover::after { opacity: 1; }
+
+/* Some users get ill from motion. Honour their setting. */
+@media (prefers-reduced-motion: reduce) {
+  .drawer { transition: none; }
+}
+```
+
+JavaScript can cause the same problem by reading layout between writes:
+
+```javascript
+// Layout thrashing: each read after a write forces the browser to recalculate layout
+for (const box of boxes) {
+  box.style.width = `${box.parentElement.offsetWidth / 2}px`;
+}
+
+// Read everything first, then write everything
+const widths = boxes.map(box => box.parentElement.offsetWidth);
+boxes.forEach((box, index) => {
+  box.style.width = `${widths[index] / 2}px`;
+});
+```
+
+**How to identify it**
+
+1. Reproduce on a real mid-range phone, connected through remote debugging, or with 4x
+   to 6x CPU throttling.
+2. Record the animation in the Performance panel. In the Frames row, dropped frames are
+   marked. In the Main track, look for purple (layout), green (paint) or yellow
+   (JavaScript) work repeating on every frame.
+3. In the Rendering tab, turn on "Paint flashing". Areas repainted during the animation
+   flash. Ideally nothing does.
+4. Open the Layers panel to check that the animated element has its own layer, and that
+   there are not hundreds of layers.
+5. Fix, record again, and compare the frame rate.
+
+| Cause | Fix |
+|---|---|
+| Animating layout or paint properties | Use `transform` and `opacity` |
+| Large blurs, shadows, gradients or `backdrop-filter` | Simplify, shrink the area, or fade a prepared layer |
+| JavaScript running on every scroll or touch event | CSS animation, `requestAnimationFrame`, passive listeners, `IntersectionObserver` |
+| Layout thrashing | Batch reads, then writes |
+| Animating `height` (an accordion) | Animate `grid-template-rows` from `0fr` to `1fr`, or use `transform: scaleY` |
+| Too many elements animating at once | Animate a container, or stagger |
+| Images decoded during the animation | Size and decode them beforehand |
+
+**Tricky follow-ups**
+
+- **Why is it smooth on desktop and janky on the phone?** A slower CPU and GPU, and a
+  dense screen that has several times more pixels to paint.
+- **`will-change: transform`.** It tells the browser to prepare a layer in advance. Use
+  it on the few elements that need it, and remove it afterwards. Each layer uses memory,
+  and too many makes things worse.
+- **Why can the compositor animate `transform` even when JavaScript is busy?** It runs on
+  a separate thread from the main thread, and only moves a layer that is already painted.
+- **CSS animation or JavaScript animation?** CSS, or the Web Animations API, for simple
+  transitions. JavaScript with `requestAnimationFrame` when each frame depends on logic.
+  Never `setInterval`.
+- **Moving an element from one place to another.** The FLIP technique: measure the first
+  and last positions, then animate the difference with `transform`.
+- **How do you confirm the fix for real users?** A smoother recording in the lab, and no
+  regression in INP or CLS in the field.
 
 ---
 

@@ -7,14 +7,14 @@ requirements, architecture, data, state, performance, edge cases, trade-offs.
 
 | # | Question | Repeats |
 |---|---|---|
-| D3 | Design a frontend that handles real-time updates efficiently, such as a stock market dashboard | |
+| D3 | Design a frontend that handles real-time updates efficiently, such as a stock market dashboard | +1 |
 | D4 | Keep state consistent across multiple browser tabs or devices | |
 
 `js` blocks run as they are with `node` (version 18 or newer) or in the browser console.
 
 ---
 
-### D3. Design a frontend system that can handle real-time updates efficiently (a stock market dashboard)
+### [+1] D3. Design a frontend system that can handle real-time updates efficiently (a stock market dashboard)
 
 **Say this (the short version):** "The hard part is not receiving the data, it is that
 updates arrive far faster than a person can read or the browser should render. So I

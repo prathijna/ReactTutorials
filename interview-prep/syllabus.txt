@@ -1,0 +1,114 @@
+=======================================JS=================
+Variables, including var, let, const, hoisting, and the temporal dead zone, followed by data types, typeof, coercion, and truthiness.
+operators, functions, scope and closures, this, objects and prototypes, classes, array methods, destructuring,
+promises and the event loop, modules, and DOM eventS
+
+how var, let and const differ in scope and hoisting, which values count as falsy, how || and ?? handle defaults, and how function declarations, arrows and closures behave.
+ how this gets its value, which depends on how a function is called: as a method it's the object, as a plain call it's undefined in strict mode, arrows take it from the surrounding scope, and call, apply and bind set it explicitly.
+  the event loop, with the call stack, the task queue and the microtask queue, then how callbacks give way to promises and async/await, plus promise states and the combinators like Promise.all, allSettled, race and any, with an example of the output order.
+  
+  
+  
+const obj1 = {a : 1}
+const obj2 = {a : 1}
+obj1 === obj2 //false
+
+const obj3 = obj1;
+obj3 === obj1 //true
+
+obj1.a = 2
+obj3.a // will be 2
+
+const variable immediately when you declare it, and you cannot reassign it later
+
+=== (strict): no type conversion. Different types give false. Primitives compare by value, objects by reference.
+== (loose): if the types differ, JS converts (coerces) them first, then compares. // here both obj and other primitive types also gets converted
+
+[1, 2] == "1,2" // true
+// Step 1: Array [1, 2] converts to string "1,2" via .toString()
+// Step 2: "1,2" == "1,2" -> true
+
+
+(Note: If you compare two objects to each other, like {} == {}, no conversion happens. It only checks if they point to the exact same spot in memory).
+
+
+2. null and undefined
+
+These two are a special case: they are not converted to numbers or booleans.
+• null and undefined are only loosely equal to each other (and themselves).
+• Compared to anything else (0, false, ""), they always return false.
+Example:
+javascript
+null == undefined // true
+null == 0         // false (null is NOT converted to 0 here)
+undefined == false // false
+Use code with caution.
+
+
+Summary Cheat Sheet
+
+
+Comparison	What JS Does
+Boolean vs. Anything	Converts Boolean to Number (true \(\rightarrow \) 1, false \(\rightarrow \) 0) first.
+String vs. Number	Converts String to Number.
+Object vs. Primitive	Converts Object to Primitive (.valueOf() \(\rightarrow \) .toString()).
+null vs. undefined	Always true. Compared to anything else, always false.
+Symbol vs. Anything	No conversion. Always false (unless comparing identical Symbols).
+
+if number == string  - it converts to string
+if number == boolean - it converts boolean into number
+
+
+1. The Core Conversion Rules
+
+When types don't match, JavaScript uses a hierarchy to convert both sides down to Numbers:
+• null == undefined is always true, and neither equals anything else (not even 0 or "").
+• Boolean vs. Anything: The boolean is always converted to a number first (true becomes 1, false becomes 0).
+• String vs. Number: The string is converted to a number ("42" becomes 42; "" becomes 0; "abc" becomes NaN).
+• Object vs. Primitive (String/Number): The object is converted to a primitive (usually via .valueOf() or .toString()). For example, [1] becomes "1", which then becomes 1.
+
+2. The Classic Gotchas (Edge Cases)
+
+Because of the rules above, a few weird things happen:
+• NaN == NaN is false: NaN is never equal to anything, not even itself.
+• [] == ![] is true: ![] evaluates to false. Then [] == false converts both to numbers (0 == 0), which is true.
+• "" == 0 and " " == 0 are true: Empty or whitespace-only strings convert to 0.
+
+3. The Ultimate Cheat Code
+
+Just use strict equality (===) almost everywhere. It skips all type conversion and simply returns false if the types don't match. The only common exception is checking x == null, which is a handy shorthand to check if x is either null or undefined at the same time.
+Positive and negative zero are equal. 0 === -0 returns true
+
+
+
+Quick Comparison
+
+
+Feature	HTTP	HTTPS
+Full name	Hypertext Transfer Protocol	Hypertext Transfer Protocol Secure
+URL prefix	http://	https://
+Encryption	None (plain text)	Encrypted via TLS/SSL
+Default port	80	443
+Site verification	None	Checks a digital certificate from a Certificate Authority
+Browser cues	Often flagged as "Not secure"	Shows a secure/connection indicator
+SEO & trust	Lower preference / higher bounce risk	Favored by search engines and needed for logins/payments
+
+
+What Actually Changes Under the Hood
+
+• Confidentiality: On HTTP, anyone watching the network (like on public Wi-Fi) can read requests, cookies, and form inputs. HTTPS scrambles traffic before it leaves your device.
+• Authenticity: HTTPS uses certificates to confirm you're talking to the real server rather than an impostor.
+• Integrity: Encryption and signing make it much harder for an attacker to silently alter pages or inject scripts in transit.
+• Startup overhead vs. modern speed: HTTP skips the security handshake at the start, while HTTPS adds a brief TLS handshake. In practice, HTTPS is the standard for modern web traffic—including newer protocol upgrades like HTTP/2 and HTTP/3.
+
+Download Now, Run Immediately) - <script src="app.js" async></script>
+(Download Now, Run Later) - <script src="app.js" defer></script>
+A standard <script> tag acts like a roadblock, forcing the browser to stop reading HTML until the JavaScript file is completely downloaded and executed.
+
+
+The browser's rendering engine (such as Blink in Chrome/Edge, Gecko in Firefox, or WebKit in Safari) executes the critical rendering path.
+undefined vs null: undefined means "no value assigned yet"; null means "intentionally empty".
+There are only eight falsy values: false, 0, -0, 0n, '', null, undefined, NaN. Everything else is truthy, including [], {} and '0'.
+
+++count: The function body. When a single expression is written without curly braces {}, JavaScript automatically returns the result of that expression 
+Yes, () => ++count is an anonymous arrow function. - () => ++count

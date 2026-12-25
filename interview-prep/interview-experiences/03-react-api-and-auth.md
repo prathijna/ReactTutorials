@@ -16,13 +16,13 @@ Back to the [index](README.md).
 | A1 | How do you fetch data in React? | +4 |
 | A2 | Fetch vs Axios, and why a 404 does not reach `catch` | +1 |
 | A3 | Loading, error and empty states. No data, timeout, offline | +3 |
-| A4 | `anu` then `annu`: stop the old response overwriting the new one | +3 |
+| A4 | `anu` then `annu`: stop the old response overwriting the new one | +4 |
 | A5 | Request cancellation with `AbortController` | +1 |
 | A6 | Preventing unnecessary and duplicate API calls | +2 |
 | A7 | Loading several API calls without a waterfall | +2 |
-| A8 | Rolling back an optimistic update | +2 |
-| A9 | Designing an authentication flow | +1 |
-| A10 | Protected routes and unauthenticated users | |
+| A8 | Rolling back an optimistic update | +3 |
+| A9 | Designing an authentication flow | +2 |
+| A10 | Protected routes and unauthenticated users | +1 |
 | A11 | Refresh tokens, token expiry, and several requests failing at once | +2 |
 | A12 | Role-Based Access Control (RBAC) | +1 |
 | A13 | Updating the UI when a role or permission changes | |
@@ -314,7 +314,7 @@ The complete component with all of these states is [C3](04-coding-questions.md).
 
 ---
 
-### [+3] A4. A user types `anu` and then `annu`. The response for `anu` arrives last. How do you stop it overwriting the latest results?
+### [+4] A4. A user types `anu` and then `annu`. The response for `anu` arrives last. How do you stop it overwriting the latest results?
 
 **Say this:** "That is a race condition: responses do not always arrive in the order the
 requests were sent. I make sure only the latest request can update state. In the effect I
@@ -564,7 +564,7 @@ Runnable timing comparison: [J4](01-javascript.md).
 
 ---
 
-### [+2] A8. How do you roll back an optimistic update that fails?
+### [+3] A8. How do you roll back an optimistic update that fails?
 
 **Say this:** "I change the UI immediately, send the request, and if it fails I undo that
 one change and tell the user. I undo by applying the opposite change with a functional
@@ -585,12 +585,22 @@ const toggleLike = async (post: Post) => {
 };
 ```
 
+**Optimistic vs pessimistic updates**
+
+| | Optimistic | Pessimistic |
+|---|---|---|
+| When the UI changes | Immediately, before the server answers | After the server confirms |
+| While waiting | The new state is already shown | A spinner or a disabled button |
+| If the request fails | Roll back and tell the user | Show the error. Nothing to undo. |
+| Feels | Instant | Slower, and always correct |
+| Use for | Likes, toggles, reordering, adding to a cart | Payments, deletes that cannot be undone, anything with a server-side check |
+
 The full tested component, the TanStack Query version and the edge cases are in
 [C8](04-coding-questions.md).
 
 ---
 
-### [+1] A9. How would you design an authentication flow in React?
+### [+2] A9. How would you design an authentication flow in React?
 
 **Say this:** "The server owns authentication. The browser sends the credentials once and
 receives a short-lived access token and a long-lived refresh token. I keep the refresh
@@ -783,7 +793,7 @@ Where to keep tokens:
 
 ---
 
-### A10. How do protected routes handle unauthenticated users?
+### [+1] A10. How do protected routes handle unauthenticated users?
 
 **Say this:** "I wrap protected routes in a guard component that reads the auth state.
 While the session is being checked it shows a loader. If there is no user it redirects to

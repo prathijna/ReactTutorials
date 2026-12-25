@@ -30,28 +30,41 @@ roles, usually as a whiteboard discussion with no code.
 
 | # | Question | Repeats |
 |---|---|---|
-| D3 | Design a frontend that handles real-time updates efficiently, such as a stock market dashboard | |
+| D3 | Design a frontend that handles real-time updates efficiently, such as a stock market dashboard | +1 |
 | D4 | Keep state consistent across multiple browser tabs or devices | |
 
 ### [Architecture questions](03-architecture-questions.md)
 
 | # | Question | Repeats |
 |---|---|---|
-| D5 | Architecting a large-scale frontend application, and structuring the codebase | +1 |
-| D6 | Micro-frontends, Module Federation, and monolith vs micro-frontend trade-offs | +1 |
+| D5 | Architecting a large-scale frontend application, and structuring the codebase | +2 |
+| D6 | Micro-frontends, Module Federation, and monolith vs micro-frontend trade-offs | +2 |
 | D7 | Building a design system used by several teams | +1 |
-| D8 | Managing state in a large application | |
-| D9 | Performance at scale and Core Web Vitals | +2 |
-| D10 | Caching strategies on the frontend | |
-| D11 | Error monitoring and observability | |
-| D12 | Frontend security and sensitive data | +1 |
+| D8 | Managing state in a large application | +2 |
+| D9 | Performance at scale and Core Web Vitals | +3 |
+| D10 | Caching strategies on the frontend | +1 |
+| D11 | Error monitoring and observability | +1 |
+| D12 | Frontend security and sensitive data | +3 |
 | D13 | Accessibility at scale | +1 |
 | D14 | A CI/CD pipeline for frontend applications | |
 | D15 | Testing strategy: unit, integration and end-to-end | |
 | D16 | API integration and working with backend teams | |
-| D17 | Cross-browser compatibility | |
-| D18 | SSR, SSG and Next.js | |
+| D17 | Cross-browser compatibility | +1 |
+| D18 | SSR, SSG and Next.js | +1 |
 | D19 | A complex system you built, and what makes a developer senior | |
+
+### [More design problems](04-more-design-problems.md)
+
+| # | Question | Repeats |
+|---|---|---|
+| D20 | Design a real-time collaborative text editor, like Google Docs | |
+| D21 | Design a rate limiter for API calls in a single-page app | |
+| D22 | Design a pagination system for infinite scrolling | +1 |
+| D23 | Design a client-side state management system like Redux Toolkit | |
+| D24 | Design an authentication flow with social login (OAuth, JWT) | |
+| D25 | Design a real-time leaderboard for a gaming platform with millions of players | |
+| D26 | Plan the migration of a legacy frontend codebase to a modern framework | |
+| D27 | Design an e-commerce frontend for 1M+ users: scalability, routing, authentication, caching, performance | |
 
 ## Design questions answered on other pages
 
@@ -70,6 +83,10 @@ working code, on the topic pages:
 | A token refresh starts while six requests are in flight | [C7](../04-coding-questions.md) |
 | Designing an authentication flow | [A9](../03-react-api-and-auth.md) |
 | A reusable searchable dropdown | [C13](../10-coding-more.md) |
+| A data table with 10,000 rows, sorting and filtering | [C19](../10-coding-more.md) |
+| A dashboard where chart, notifications and fetches are independent | [R41](../11-react-effects-forms-and-scenarios.md) |
+| Many users adding to a cart at the same time | [R42](../11-react-effects-forms-and-scenarios.md) |
+| Many chat messages arriving at once | [J26](../06-javascript-more.md) |
 
 ## Practise these yourself
 
@@ -97,7 +114,8 @@ reading.
 
 ## What was checked
 
-- The two `js` examples in [design problems](02-design-problems.md) were run in Node.
+- The `js` examples in [design problems](02-design-problems.md) and
+  [more design problems](04-more-design-problems.md) were run in Node.
 - TypeScript and configuration fragments were checked for syntax only.
 - The webpack Module Federation configuration follows the webpack documentation and was
   not run here.

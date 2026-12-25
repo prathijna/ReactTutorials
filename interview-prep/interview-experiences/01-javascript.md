@@ -17,10 +17,10 @@ For slower explanations of the same topics, see
 | # | Question | Repeats |
 |---|---|---|
 | J1 | Find a specific object in an array | |
-| J2 | Single-threaded but asynchronous: call stack and event loop | +9 |
-| J3 | Promises vs async/await | +5 |
+| J2 | Single-threaded but asynchronous: call stack and event loop | +11 |
+| J3 | Promises vs async/await | +6 |
 | J4 | `Promise.all` vs `Promise.allSettled` | +5 |
-| J5 | Closures | +3 |
+| J5 | Closures | +4 |
 | J6 | `this` | +2 |
 | J7 | Debounce vs throttle | +7 |
 | J8 | Why `map()` provides an index | |
@@ -84,7 +84,7 @@ players[1].chips;                      // 1200   (original untouched)
 
 ---
 
-### [+9] J2. How does JavaScript handle async work if it is single-threaded? Explain the call stack and event loop
+### [+11] J2. How does JavaScript handle async work if it is single-threaded? Explain the call stack and event loop
 
 Asked as: "How does JavaScript handle asynchronous operations despite being
 single-threaded?", "Explain the JavaScript Event Loop", "call stack".
@@ -168,7 +168,7 @@ More puzzles: [event loop notes](../notes/04-event-loop-and-scheduling.md) and
 
 ---
 
-### [+5] J3. Promises vs async/await: how do they work?
+### [+6] J3. Promises vs async/await: how do they work?
 
 **Say this:** "A promise is an object that represents a value that will arrive later. It
 starts as pending, then becomes fulfilled with a value or rejected with an error, and it
@@ -376,7 +376,7 @@ runWithLimit([1, 2, 3, 4, 5].map(makeTask), 2)
 
 ---
 
-### [+3] J5. What is a closure?
+### [+4] J5. What is a closure?
 
 **Say this:** "A closure is a function that remembers the variables from the scope where
 it was created, even after that outer function has returned. It keeps a link to the

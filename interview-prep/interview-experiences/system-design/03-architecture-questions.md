@@ -9,25 +9,25 @@ say how you would approach it and why.
 
 | # | Question | Repeats |
 |---|---|---|
-| D5 | Architecting a large-scale frontend application, and structuring the codebase | +1 |
-| D6 | Micro-frontends, Module Federation, and monolith vs micro-frontend trade-offs | +1 |
+| D5 | Architecting a large-scale frontend application, and structuring the codebase | +2 |
+| D6 | Micro-frontends, Module Federation, and monolith vs micro-frontend trade-offs | +2 |
 | D7 | Building a design system used by several teams | +1 |
-| D8 | Managing state in a large application | |
-| D9 | Performance at scale and Core Web Vitals | +2 |
-| D10 | Caching strategies on the frontend | |
-| D11 | Error monitoring and observability | |
-| D12 | Frontend security and sensitive data | +1 |
+| D8 | Managing state in a large application | +2 |
+| D9 | Performance at scale and Core Web Vitals | +3 |
+| D10 | Caching strategies on the frontend | +1 |
+| D11 | Error monitoring and observability | +1 |
+| D12 | Frontend security and sensitive data | +3 |
 | D13 | Accessibility at scale | +1 |
 | D14 | A CI/CD pipeline for frontend applications | |
 | D15 | Testing strategy: unit, integration and end-to-end | |
 | D16 | API integration and working with backend teams | |
-| D17 | Cross-browser compatibility | |
-| D18 | SSR, SSG and Next.js | |
+| D17 | Cross-browser compatibility | +1 |
+| D18 | SSR, SSG and Next.js | +1 |
 | D19 | A complex system you built, and what makes a developer senior | |
 
 ---
 
-### [+1] D5. How do you architect a large-scale frontend application for scalability, maintainability and performance?
+### [+2] D5. How do you architect a large-scale frontend application for scalability, maintainability and performance?
 
 Asked as: "How do you architect large-scale frontend applications to ensure scalability,
 maintainability, and performance?", "How do you structure codebases for scalability in
@@ -83,6 +83,14 @@ and shared code never imports from a feature.
   by side until the old is gone.
 - **What does "scalable" mean on the frontend?** That adding a feature or a team does not
   slow down the build, the app or the other teams.
+- **The codebase has duplicated components and tightly coupled modules. How do you
+  refactor it?** In small steps, never one large rewrite. Measure first: find the
+  duplicates and draw the import graph to see what depends on what. Put tests around the
+  behaviour you are about to move. Merge duplicated components into one shared version,
+  one consumer at a time. Break coupling by giving each feature a public entry point and
+  forbidding imports of its internals with a lint rule, and move code that two features
+  need down into a shared layer. Do it alongside feature work, and track the number of
+  violations so progress is visible.
 - **What would you do differently in your last project?** Have one honest answer.
 
 Folder structure is in [P5](../05-project-typescript-accessibility.md). More background:
@@ -90,7 +98,7 @@ Folder structure is in [P5](../05-project-typescript-accessibility.md). More bac
 
 ---
 
-### [+1] D6. Micro-frontends: what they are, how Module Federation enables them, and the trade-offs against a monolith
+### [+2] D6. Micro-frontends: what they are, how Module Federation enables them, and the trade-offs against a monolith
 
 Asked as: "What are Micro Frontends, and how does Webpack Module Federation enable
 them?", "How would you design a micro-frontend architecture for a large enterprise
@@ -249,7 +257,7 @@ Reusable components in general: [R28](../08-react-more.md).
 
 ---
 
-### D8. What is your approach to managing state in large applications?
+### [+2] D8. What is your approach to managing state in large applications?
 
 **Say this:** "I do not pick one tool for all state. I classify it first, because each
 kind has a different owner and lifetime. Server data goes into a query cache, which
@@ -290,7 +298,7 @@ from one predictable pattern and good DevTools."
 
 ---
 
-### [+2] D9. How do you optimise and diagnose performance at scale? Core Web Vitals and the tools
+### [+3] D9. How do you optimise and diagnose performance at scale? Core Web Vitals and the tools
 
 Asked as: "How do you optimize frontend performance for high-traffic, data-intensive
 applications?", "How do you diagnose and fix performance bottlenecks in a production
@@ -362,7 +370,7 @@ More: [R11](../02-react-hooks-state-performance.md),
 
 ---
 
-### D10. How do you implement caching strategies on the frontend?
+### [+1] D10. How do you implement caching strategies on the frontend?
 
 **Say this:** "Caching happens in layers, and I decide per kind of resource. Static files
 with a hash in the name are cached for a year in the browser and on the CDN, because a
@@ -401,7 +409,7 @@ The headers and the layers are explained in
 
 ---
 
-### D11. How would you design frontend error monitoring and observability for a large-scale application?
+### [+1] D11. How would you design frontend error monitoring and observability for a large-scale application?
 
 **Say this:** "The goal is to learn about a problem before users report it, and to have
 enough context to fix it. I think of it as a pipeline. Capture: uncaught errors,
@@ -465,7 +473,7 @@ handlers and an error boundary: [P2](../05-project-typescript-accessibility.md).
 
 ---
 
-### [+1] D12. What strategies do you use for frontend security, and how do you protect sensitive data?
+### [+3] D12. What strategies do you use for frontend security, and how do you protect sensitive data?
 
 Asked as: "What strategies do you use to improve frontend security (XSS, CSRF, etc.)?",
 "How would you secure sensitive data in a frontend-heavy application (tokens, storage,
@@ -703,7 +711,7 @@ Related: [A1](../03-react-api-and-auth.md), [W3](../09-web-apis-and-production.m
 
 ---
 
-### D17. How do you ensure cross-browser compatibility and responsive design across devices?
+### [+1] D17. How do you ensure cross-browser compatibility and responsive design across devices?
 
 **Say this:** "I start by deciding which browsers we support, from our own analytics,
 and write it down as a browserslist configuration. The build tools use that list to
@@ -740,6 +748,34 @@ for the main journeys, because Safari on iOS is where most surprises are."
 - Default form control styles differ, so set them explicitly.
 - Hover does not exist on touch devices.
 
+**Troubleshooting an intermittent glitch that users report in some browsers**
+
+1. **Collect facts.** Which browser and version, which device and operating system, what
+   the user did, and a screenshot or recording. "Intermittent" usually means it depends
+   on timing, data or screen size.
+2. **Look at monitoring.** Group errors and Web Vitals by browser and version. A problem
+   that appears in one engine only narrows the search at once.
+3. **Reproduce on the real engine.** Chromium, Firefox and WebKit behave differently, and
+   every browser on an iPhone is WebKit. Use real devices or a device cloud, not only a
+   resized desktop window.
+4. **Rule out the environment.** Try a clean profile: extensions, zoom level, dark mode,
+   reduced motion and an old cached bundle all change behaviour.
+5. **Make timing worse on purpose.** Throttle the network and the CPU. A race that shows
+   up one time in twenty then shows up every time.
+6. **Bisect.** Find the release that introduced it, then remove CSS or components until
+   the glitch disappears.
+7. **Fix and guard.** Use feature detection or a fallback, add a test that runs on that
+   engine in the pipeline, and watch the error rate for that browser after release.
+
+| Typical cause | Where it shows |
+|---|---|
+| A CSS feature without support or with a different default | Older Safari, older Android browsers |
+| A race between loading and rendering (fonts, images, data) | Slow networks and slow devices |
+| Layout that depends on the scrollbar or the viewport height | Windows vs macOS, mobile address bar |
+| Date and number parsing or formatting | Safari, and other locales |
+| A browser extension changing the page | Individual users, never reproducible in a clean profile |
+| An old bundle still cached after a deploy | Shortly after each release |
+
 **Tricky follow-ups**
 
 - **Why not detect the browser from the user agent?** The string is unreliable and
@@ -755,7 +791,7 @@ Responsive layout techniques are in [P4](../05-project-typescript-accessibility.
 
 ---
 
-### D18. What is your experience with SSR, SSG, and frameworks like Next.js?
+### [+1] D18. What is your experience with SSR, SSG, and frameworks like Next.js?
 
 **Say this:** "I choose the rendering mode per page, by two questions: is the content the
 same for everyone, and how fresh must it be? The same for everyone and rarely changing:
@@ -848,4 +884,4 @@ More behavioural questions:
 
 ---
 
-Back to the [system design index](README.md).
+Next: [More design problems](04-more-design-problems.md)

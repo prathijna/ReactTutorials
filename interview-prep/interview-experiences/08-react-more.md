@@ -14,23 +14,23 @@ Back to the [index](README.md). Earlier React pages:
 
 | # | Question | Repeats |
 |---|---|---|
-| R17 | Virtual DOM vs real DOM, reconciliation, diffing and Fiber | +6 |
+| R17 | Virtual DOM vs real DOM, reconciliation, diffing and Fiber | +7 |
 | R18 | How rendering works: phases, batching, concurrent rendering | +2 |
 | R19 | Why keys are important in lists | |
 | R20 | Custom hooks: what they are, and write one | +2 |
 | R21 | Stateful vs stateless components | |
 | R22 | How to create and use Context | +1 |
-| R23 | Handling complex state logic (`useReducer`) | |
+| R23 | Handling complex state logic (`useReducer`) | +1 |
 | R24 | Controlled vs uncontrolled components | +1 |
-| R25 | Avoiding and finding unnecessary re-renders | +4 |
-| R26 | Lazy loading and code splitting | |
+| R25 | Avoiding and finding unnecessary re-renders | +8 |
+| R26 | Lazy loading and code splitting | +1 |
 | R27 | Optimising images | +1 |
-| R28 | Reusable components and avoiding duplication | +1 |
+| R28 | Reusable components and avoiding duplication | +2 |
 | R29 | New features in React 19 | |
 | R30 | Which hooks have you used? | +1 |
 | R31 | Output-based React questions | +1 |
-| R32 | The value inside an interval callback is always the old one | |
-| R33 | Memory climbs every time a modal is opened and closed | |
+| R32 | The value inside an interval callback is always the old one | +1 |
+| R33 | Memory climbs every time a modal is opened and closed | +2 |
 | R34 | A hydration mismatch that appears only in production | |
 | R35 | A streaming response re-renders the chat on every token | |
 | R36 | A virtualised list where keyboard focus and screen readers break | |
@@ -41,7 +41,7 @@ it reached production, not whether you remember an API.
 
 ---
 
-### [+6] R17. Virtual DOM vs real DOM. How do reconciliation, diffing and Fiber work?
+### [+7] R17. Virtual DOM vs real DOM. How do reconciliation, diffing and Fiber work?
 
 Asked as: "What is the Virtual DOM, and how does React use it?", "difference between the
 Virtual DOM and Real DOM", "how does reconciliation work?", "React Fiber and the DOM
@@ -463,7 +463,7 @@ export default function App() {
 
 ---
 
-### R23. How would you handle complex state logic in a React application?
+### [+1] R23. How would you handle complex state logic in a React application?
 
 **Say this:** "First I simplify: remove state that can be calculated, group values that
 change together, and keep state close to where it is used. If the logic is still complex,
@@ -696,12 +696,14 @@ export default function App() {
 
 ---
 
-### [+4] R25. How do you avoid unnecessary re-renders, and how do you find which component causes them?
+### [+8] R25. How do you avoid unnecessary re-renders, and how do you find which component causes them?
 
 Asked as: "How do you avoid unnecessary re-renders?", "How do you optimize unnecessary
 re-renders?", "How would you identify which React component is causing unnecessary
 re-renders?", "Explain advanced rendering optimization techniques (memoization,
-virtualization, batching, concurrent rendering)", "Why unnecessary React renders happen".
+virtualization, batching, concurrent rendering)", "Why unnecessary React renders happen",
+"How do you optimize a slow-rendering React component?", "How does React manage
+re-renders (useMemo, useCallback, React.memo)?"
 
 **Say this:** "I find them before I fix them. In the React DevTools Profiler I record the
 interaction and look at which components rendered, how long they took, and why, with the
@@ -783,7 +785,7 @@ Runnable demos: [R3](02-react-hooks-state-performance.md) for `memo` and `useCal
 
 ---
 
-### R26. Lazy loading and code splitting
+### [+1] R26. Lazy loading and code splitting
 
 **Say this:** "By default the bundler puts the whole app in one JavaScript file, so users
 download code for screens they may never open. Code splitting breaks it into chunks that
@@ -894,7 +896,7 @@ never lazily. Then compress, and serve through a CDN with long cache times. In N
 
 ---
 
-### [+1] R28. How do you structure reusable components and avoid code duplication?
+### [+2] R28. How do you structure reusable components and avoid code duplication?
 
 **Say this:** "I reuse at three levels. UI: small presentational components with a clear
 props interface, combined through `children` instead of growing one component with more
@@ -1198,7 +1200,7 @@ More to try yourself: move `setCount` after an `await` (still batched in React 1
 
 ---
 
-### R32. The value inside your interval callback is always the old one. Why?
+### [+1] R32. The value inside your interval callback is always the old one. Why?
 
 **Say this:** "It is a stale closure. The interval callback was created during one
 render, and it keeps the variables of that render forever. If the effect has an empty
@@ -1286,7 +1288,7 @@ The broken counter reaches 1 and stays there. The other two keep counting.
 
 ---
 
-### R33. Memory keeps climbing every time a modal is opened and closed. What leaked?
+### [+2] R33. Memory keeps climbing every time a modal is opened and closed. What leaked?
 
 **Say this:** "Something created when the modal opens is still reachable after it closes,
 so the garbage collector cannot free it. The usual suspects are an event listener on
@@ -1380,6 +1382,12 @@ How to prove a leak with DevTools:
   collection is normal. A leak grows with every repetition and never comes back down.
 - **Third-party widgets** (charts, maps, editors) usually have a `destroy()` method that
   has to be called in the cleanup.
+- **Memory grows after every page navigation.** A single-page app never reloads, so
+  whatever a route leaves behind stays for the whole session: listeners on `window`,
+  timers, socket subscriptions, a store or cache that keeps the data of every page
+  visited, and module-level arrays. Take a snapshot, go back and forth between two routes
+  ten times, take another, and see which objects grew and what is holding them. Clean up
+  in each effect, and give caches a size or time limit.
 - **How would you notice this in production?** The tab gets slower the longer it stays
   open, and long sessions crash. Memory can also be sampled and sent to monitoring.
 

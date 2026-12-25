@@ -11,9 +11,9 @@ Back to the [index](README.md). First JavaScript page: [01-javascript.md](01-jav
 
 | # | Question | Repeats |
 |---|---|---|
-| J9 | `var` vs `let` vs `const`, hoisting and the temporal dead zone | +3 |
-| J10 | `==` vs `===` | |
-| J11 | Shallow copy vs deep copy, `structuredClone` vs JSON | +2 |
+| J9 | `var` vs `let` vs `const`, hoisting and the temporal dead zone | +4 |
+| J10 | `==` vs `===` | +1 |
+| J11 | Shallow copy vs deep copy, `structuredClone` vs JSON | +3 |
 | J12 | Prototypes and prototypal inheritance | +2 |
 | J13 | Make one property immutable and keep the rest editable | +1 |
 | J14 | `forEach()` vs `filter()` | +1 |
@@ -25,10 +25,15 @@ Back to the [index](README.md). First JavaScript page: [01-javascript.md](01-jav
 | J20 | ES6 features | |
 | J21 | Lexical scoping | |
 | J22 | Output-based questions | +3 |
+| J23 | Event delegation, and why it is efficient | |
+| J24 | Nullish coalescing (`??`) vs logical OR (`\|\|`) | |
+| J25 | `WeakMap` and `WeakSet`, with use cases | |
+| J26 | Many chat messages arrive at once: update the DOM without blocking the main thread | |
+| J27 | Why JavaScript can freeze the UI, how to debug main-thread blocking, and when to use Web Workers | |
 
 ---
 
-### [+3] J9. `var` vs `let` vs `const`, hoisting and the temporal dead zone
+### [+4] J9. `var` vs `let` vs `const`, hoisting and the temporal dead zone
 
 Asked as: "var vs let vs const, and what is hoisting?", "Does hoisting apply only to
 var, or also to let and const?", "What will be the output of `console.log(a); const a =
@@ -104,7 +109,7 @@ show();
 
 ---
 
-### J10. `==` vs `===`
+### [+1] J10. `==` vs `===`
 
 **Say this:** "`===` compares without converting types, so different types are never
 equal. `==` converts the operands to a common type first and then compares, which gives
@@ -148,7 +153,7 @@ Object.is(0, -0);      // false
 
 ---
 
-### [+2] J11. Shallow copy vs deep copy, and `structuredClone` vs `JSON.parse(JSON.stringify())`
+### [+3] J11. Shallow copy vs deep copy, and `structuredClone` vs `JSON.parse(JSON.stringify())`
 
 **Say this:** "A shallow copy creates a new outer object but the nested objects inside
 are still shared with the original. A deep copy duplicates every level, so the two are
@@ -894,6 +899,440 @@ console.log(list[0]);                                 // undefined
 ```
 
 More drills: [output prediction](../drills/output-prediction.md).
+
+---
+
+### J23. How does event delegation work, and why is it efficient?
+
+**Say this:** "Instead of adding a listener to every child element, I add one listener to
+a common parent. It works because most events bubble: a click on a button travels up
+through its ancestors, so the parent's listener sees it. Inside the handler,
+`event.target` is the element that was actually clicked, and I use `closest()` to find
+the row or button I care about. It is efficient for three reasons: one listener instead
+of hundreds, so less memory and less setup work; elements added later are covered
+without any extra code; and there is nothing to clean up when a child is removed."
+
+Save this as an `.html` file and open it in a browser:
+
+```html
+<!-- File: delegation.html -->
+<ul id="players">
+  <li data-id="1">Anu <button data-action="remove">Remove</button></li>
+  <li data-id="2">Ravi <button data-action="remove">Remove</button></li>
+</ul>
+<button id="add">Add player</button>
+<p id="log"></p>
+
+<script>
+  const list = document.querySelector('#players');
+  const log = document.querySelector('#log');
+  let nextId = 3;
+
+  // One listener on the parent handles every row, including rows added later
+  list.addEventListener('click', event => {
+    const button = event.target.closest('[data-action="remove"]');
+    if (!button) return;                                // the click was somewhere else in the list
+    const row = button.closest('li');
+    log.textContent = `Removed player ${row.dataset.id}`;
+    row.remove();
+  });
+
+  document.querySelector('#add').addEventListener('click', () => {
+    const row = document.createElement('li');
+    row.dataset.id = String(nextId);
+    row.innerHTML = `Player ${nextId} <button data-action="remove">Remove</button>`;
+    list.append(row);                                   // no new listener is needed for this row
+    nextId += 1;
+  });
+</script>
+```
+
+| | A listener on every child | One delegated listener |
+|---|---|---|
+| Number of listeners for 1,000 rows | 1,000 | 1 |
+| Rows added later | Need their own listener | Covered automatically |
+| Rows removed | Listener must be removed, or it may leak | Nothing to clean up |
+| Finding what was clicked | The listener already knows | `event.target.closest(selector)` |
+
+**Tricky follow-ups**
+
+- **`event.target` vs `event.currentTarget`.** `target` is the element that was clicked.
+  `currentTarget` is the element the listener is attached to, here the list.
+- **Why `closest()` and not `event.target.matches()`?** The click may land on something
+  inside the button, such as an icon. `closest` walks up from the target to find the
+  button.
+- **Which events cannot be delegated this way?** Events that do not bubble: `focus`,
+  `blur`, `mouseenter`, `mouseleave`. Use `focusin`, `focusout`, `mouseover` and
+  `mouseout`, which do bubble, or listen in the capture phase.
+- **A child calls `event.stopPropagation()`.** The event never reaches the parent, so the
+  delegated handler does not run. This is a common reason "delegation stopped working".
+- **Does React use delegation?** Yes. React attaches its listeners once, at the root
+  container, and dispatches to your `onClick` handlers itself. That is why adding
+  `onClick` to a thousand rows in React does not create a thousand DOM listeners.
+- **Any downside?** The handler runs for every click inside the parent and has to filter,
+  and it is less obvious from the HTML which elements are interactive.
+
+---
+
+### J24. What is the difference between nullish coalescing (`??`) and logical OR (`||`)?
+
+**Say this:** "Both return the right-hand side as a fallback, but they disagree on when.
+`||` falls back for any falsy value: `0`, an empty string, `false`, `NaN`, `null` and
+`undefined`. `??` falls back only for `null` and `undefined`. So when `0`, `''` or
+`false` are valid values, such as a quantity, an empty name or a switched-off setting,
+`||` silently replaces them and `??` keeps them. I use `??` for defaults and `||` only
+when I really want every falsy value replaced."
+
+```js
+const settings = { volume: 0, nickname: '', darkMode: false, retries: null };
+
+settings.volume || 50;           // 50        (0 is falsy, so the real value is lost)
+settings.volume ?? 50;           // 0         (only null and undefined trigger the fallback)
+settings.nickname || 'Guest';    // 'Guest'
+settings.nickname ?? 'Guest';    // ''
+settings.darkMode || true;       // true      (a bug: false can never be chosen)
+settings.darkMode ?? true;       // false
+settings.retries ?? 3;           // 3
+settings.missing ?? 3;           // 3
+NaN || 0;                        // 0
+NaN ?? 0;                        // NaN       (NaN is not null or undefined)
+
+let count = 0;
+count ||= 10;                    // 10        (0 was replaced)
+count ??= 20;                    // 10        (kept, because it is not null or undefined)
+
+const user = { profile: null };
+user.profile?.name ?? 'Anonymous';   // 'Anonymous'   (optional chaining and ?? work well together)
+
+const greet = (name = 'Guest') => name;
+greet(undefined);                // 'Guest'
+greet(null);                     // null      (a default parameter applies to undefined only)
+```
+
+| | Falls back when the left side is |
+|---|---|
+| `a \|\| b` | Any falsy value: `false`, `0`, `-0`, `0n`, `''`, `null`, `undefined`, `NaN` |
+| `a ?? b` | Only `null` or `undefined` |
+| Default parameter or destructuring default | Only `undefined` |
+
+**Tricky follow-ups**
+
+- **Mixing them.** `a || b ?? c` is a syntax error. You must add brackets:
+  `(a || b) ?? c`.
+- **`??=`, `||=` and `&&=`.** They assign only when the left side is nullish, falsy, or
+  truthy respectively.
+- **When is `||` the right choice?** When an empty string should count as "no value",
+  for example `input.trim() || 'Untitled'`.
+- **A related React bug.** `{items.length && <List />}` renders `0` on the screen when the
+  list is empty, because `&&` returns the falsy left side. Use
+  `items.length > 0 && ...`.
+- **`null` vs `undefined` from an API.** `??` treats both the same, which is usually what
+  you want for display defaults.
+
+---
+
+### J25. Explain `WeakMap` and `WeakSet` with use cases
+
+**Say this:** "A `WeakMap` is a map whose keys must be objects and are held weakly. If
+nothing else in the program references a key object, the garbage collector can remove
+that entry. A normal `Map` would keep the object alive for ever. A `WeakSet` is the same
+idea for a set of objects. Because entries can disappear at any time, neither can be
+iterated and neither has a `size`. I use a `WeakMap` to attach extra data to objects I do
+not own, such as a cache of results per object or metadata per DOM element, and a
+`WeakSet` to remember which objects I have already seen."
+
+```js
+// 1. WeakMap: cache a result per object, without keeping the object alive
+const cache = new WeakMap();
+let calculations = 0;
+
+function totalChips(player) {
+  if (cache.has(player)) return cache.get(player);
+  calculations++;
+  const total = player.stacks.reduce((sum, n) => sum + n, 0);
+  cache.set(player, total);
+  return total;
+}
+
+const anu = { name: 'Anu', stacks: [100, 250] };
+totalChips(anu);                 // 350
+totalChips(anu);                 // 350
+calculations;                    // 1   (the second call came from the cache)
+
+// 2. WeakSet: remember which objects were visited, so a circular reference does not loop for ever
+function countObjects(node, seen = new WeakSet()) {
+  if (node === null || typeof node !== 'object' || seen.has(node)) return 0;
+  seen.add(node);
+  return 1 + Object.values(node).reduce((sum, child) => sum + countObjects(child, seen), 0);
+}
+
+const first = { name: 'first' };
+const second = { name: 'second', friend: first };
+first.friend = second;           // the two objects now point at each other
+countObjects(first);             // 2
+
+// 3. The limits
+cache.size;                      // undefined   (no size and no way to list the entries)
+new WeakMap().set('text', 1);    // TypeError: Invalid value used as weak map key
+```
+
+| | `Map` / `Set` | `WeakMap` / `WeakSet` |
+|---|---|---|
+| Keys (or values of a set) | Anything | Objects only |
+| Keeps the key alive | Yes, until you delete it | No. The entry goes when the key is unreachable. |
+| `size`, iteration, `clear()` | Yes | No |
+| Methods | `get`, `set`, `has`, `delete`, and more | `get`, `set`, `has`, `delete` (`add`, `has`, `delete` for a set) |
+| Use for | General collections | Data attached to objects that have their own lifetime |
+
+**Real use cases**
+
+- Metadata for DOM elements: when the element is removed from the page, its entry goes
+  with it, so there is no leak.
+- Memoising a function by its object argument, as above.
+- Private data for class instances, which is how it was done before `#private` fields.
+- Detecting circular references in a deep clone or deep equal.
+- Marking objects as already processed, for example requests that were retried.
+
+**Tricky follow-ups**
+
+- **Why can they not be iterated?** The list of entries would depend on when the garbage
+  collector last ran, so the result would be unpredictable.
+- **Can you observe an entry being collected?** Not reliably. You cannot force garbage
+  collection or know when it happens.
+- **Is the value held weakly too?** No. Only the key. The value stays alive as long as
+  its key does.
+- **Why not use a `Map` and delete entries yourself?** You would have to know exactly
+  when each object is no longer needed. Forgetting once is a memory leak.
+- **`WeakRef`.** A weak reference to a single object, for advanced caches. Its target can
+  vanish at any time, so program logic should not depend on it.
+
+Garbage collection is in J17, and a leak caused by a forgotten listener is in
+[R33](08-react-more.md).
+
+---
+
+### J26. Many chat messages arrive at the same time. How do you update the DOM efficiently without blocking the main thread?
+
+Asked as a scenario: "You're building a real-time chat application where multiple
+messages arrive simultaneously. How would you ensure the DOM updates efficiently without
+blocking the main thread?"
+
+**Say this:** "The mistake is to touch the DOM once per message. Each insertion can cause
+a layout, and a burst of hundreds freezes the page. I do three things. Batch: incoming
+messages go into an array, and I flush that array once per animation frame, building the
+rows in a `DocumentFragment` and inserting them in one operation. Keep the DOM small: cap
+the number of rows, or virtualise, so the page does not hold thousands of nodes. Keep
+heavy work off the main thread: parsing or formatting large payloads goes to a Web
+Worker. I also read layout once before writing, not in between, to avoid forcing extra
+layouts."
+
+Save this as an `.html` file and open it in a browser:
+
+```html
+<!-- File: chat-batching.html -->
+<button id="burst">Receive 500 messages at once</button>
+<p id="stats"></p>
+<ul id="messages" style="height: 200px; overflow-y: auto"></ul>
+
+<script>
+  const list = document.querySelector('#messages');
+  const stats = document.querySelector('#stats');
+  const MAX_ROWS = 300;              // cap the DOM: the oldest rows are removed
+  let pending = [];                  // messages that have arrived but are not on screen yet
+  let frameRequested = false;
+  let received = 0;
+  let domUpdates = 0;
+
+  // Called for every incoming message, for example from socket.onmessage
+  function onMessage(message) {
+    received += 1;
+    pending.push(message);                              // cheap: no DOM work here
+    if (!frameRequested) {
+      frameRequested = true;
+      requestAnimationFrame(flush);                     // at most one DOM update per frame
+    }
+  }
+
+  function flush() {
+    frameRequested = false;
+    const batch = pending;
+    pending = [];
+
+    // Read layout once, before any writes
+    const wasAtBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 20;
+
+    const fragment = document.createDocumentFragment(); // built off-screen
+    for (const message of batch) {
+      const row = document.createElement('li');
+      row.textContent = `${message.author}: ${message.text}`;   // textContent, never innerHTML, for user text
+      fragment.append(row);
+    }
+    list.append(fragment);                              // one insertion for the whole batch
+    while (list.children.length > MAX_ROWS) list.firstElementChild.remove();
+
+    if (wasAtBottom) list.scrollTop = list.scrollHeight;        // follow new messages only if the user was at the bottom
+    domUpdates += 1;
+    stats.textContent = `${received} messages received, ${domUpdates} DOM updates, ${list.children.length} rows in the DOM`;
+  }
+
+  document.querySelector('#burst').addEventListener('click', () => {
+    for (let i = 1; i <= 500; i++) onMessage({ author: `user${i % 7}`, text: `message ${i}` });
+  });
+</script>
+```
+
+One click shows "500 messages received, 1 DOM updates, 300 rows in the DOM".
+
+| Problem | Technique |
+|---|---|
+| A DOM write per message | Buffer, and flush once per frame with `requestAnimationFrame` |
+| Many separate insertions | Build a `DocumentFragment` and insert it once |
+| Thousands of rows | Cap the history or virtualise the list |
+| Reading layout between writes forces extra layouts | Read first (`scrollHeight`), then write |
+| Parsing or formatting blocks the thread | Web Worker, or split the work into chunks and yield |
+| Off-screen rows still cost rendering | `content-visibility: auto` |
+| The view jumps while the user reads old messages | Auto-scroll only when the user is already at the bottom |
+
+**Tricky follow-ups**
+
+- **Why `requestAnimationFrame` and not `setTimeout`?** It runs just before the browser
+  paints, so there is exactly one update per frame, and it pauses in a background tab.
+- **How is this done in React?** The same idea: collect messages in a ref and call
+  `setState` once per frame or on a short timer, memoise the message component, use
+  stable ids as keys, and virtualise the list. React already batches several `setState`
+  calls made in the same tick.
+- **Messages arrive out of order or twice.** Give every message an id and a sequence
+  number. Ignore duplicates and insert by sequence.
+- **What counts as "blocking"?** Any task longer than about 50ms delays input. Check the
+  Performance panel for long tasks while a burst arrives.
+- **User text and `innerHTML`.** Inserting user text as HTML is an XSS hole. Use
+  `textContent`.
+
+Related: streaming tokens in [R35](08-react-more.md), and a real-time dashboard in
+[system design D3](system-design/02-design-problems.md).
+
+---
+
+### J27. Why can JavaScript freeze the browser UI? How do you debug main-thread blocking, and when should you use Web Workers?
+
+Asked as: "Why can JavaScript execution freeze the browser UI?", "API responses arrive
+quickly, but the UI freezes during data processing. How would you debug main-thread
+blocking?", "When should you use Web Workers in frontend applications?"
+
+**Say this:** "The browser has one main thread, and it does three jobs on it: runs my
+JavaScript, calculates layout and paints, and handles user input. They take turns. While
+a piece of JavaScript is running, nothing else can happen: no click is handled and no
+frame is drawn. So if processing a response takes two seconds, the page is frozen for two
+seconds, however fast the network was. To debug it I record the action in the Performance
+panel, look for long tasks, which are anything over 50 milliseconds, and read the flame
+chart to see which function used the time. Then I fix it in this order: do less work, do
+it in small pieces and yield in between, or move it to a Web Worker. A worker runs on
+another thread, so it suits heavy calculation that does not need the DOM: parsing and
+transforming large data, sorting or searching a big list, image processing."
+
+Save this as an `.html` file and open it in a browser. The counter shows whether the page
+is alive:
+
+```html
+<!-- File: web-worker.html -->
+<button id="main">Sum on the main thread</button>
+<button id="worker">Sum in a Web Worker</button>
+<p>Counter (it stops while the page is frozen): <span id="ticks">0</span></p>
+<p id="result"></p>
+
+<script>
+  const LIMIT = 2_000_000_000;
+  const result = document.querySelector('#result');
+
+  // Updates ten times a second, so a freeze is easy to see
+  let ticks = 0;
+  setInterval(() => {
+    document.querySelector('#ticks').textContent = String(++ticks);
+  }, 100);
+
+  function slowSum(limit) {
+    let total = 0;
+    for (let i = 0; i < limit; i++) total += i % 7;
+    return total;
+  }
+
+  document.querySelector('#main').addEventListener('click', () => {
+    const started = performance.now();
+    const total = slowSum(LIMIT);                       // nothing else can run until this returns
+    result.textContent = `Main thread: ${total} in ${Math.round(performance.now() - started)}ms. The counter stopped.`;
+  });
+
+  // The worker's code. Normally it lives in its own file, for example sum.worker.js.
+  const workerSource = `
+    ${slowSum.toString()}
+    self.onmessage = event => self.postMessage(slowSum(event.data));
+  `;
+  const workerUrl = URL.createObjectURL(new Blob([workerSource], { type: 'text/javascript' }));
+
+  document.querySelector('#worker').addEventListener('click', () => {
+    const started = performance.now();
+    const worker = new Worker(workerUrl);
+    worker.onmessage = event => {
+      result.textContent = `Worker: ${event.data} in ${Math.round(performance.now() - started)}ms. The counter kept running.`;
+      worker.terminate();                               // free the thread when the job is done
+    };
+    worker.onerror = () => {
+      result.textContent = 'The worker failed.';
+    };
+    worker.postMessage(LIMIT);                          // data is copied to the worker, not shared
+    result.textContent = 'Working in the background…';
+  });
+</script>
+```
+
+**How to debug main-thread blocking**
+
+1. Open DevTools, Performance panel. Turn on CPU throttling (4x) so it behaves like a
+   phone.
+2. Record, do the action that freezes, stop.
+3. Look at the Main track. Long tasks have a red corner. Anything over 50ms delays input.
+4. Click the long task and open "Bottom-up": it lists the functions by time spent.
+5. Decide which kind it is: your own calculation, `JSON.parse` of a huge response,
+   rendering too many elements, or layout being recalculated in a loop.
+6. Fix the biggest one, record again, and compare.
+
+| The work is | Fix |
+|---|---|
+| More than the user needs | Do less: paginate, filter on the server, use a better algorithm |
+| Needed, but not all at once | Split it into chunks and yield between them (see [W6](09-web-apis-and-production.md)) |
+| Needed, heavy, and does not touch the DOM | A Web Worker |
+| Rendering thousands of elements | Virtualise (see [R11](02-react-hooks-state-performance.md)) |
+| Not urgent | Run it later: after the first paint, or when the browser is idle |
+
+| Use a Web Worker for | Do not use one for |
+|---|---|
+| Parsing, transforming or validating large data | Waiting for a network response. That is already non-blocking. |
+| Sorting, filtering or searching 100,000 rows | Anything that must read or change the DOM |
+| Image, audio or video processing | Small tasks: starting a worker and copying data has a cost |
+| Encryption, hashing, compression | Sharing live state. A worker gets copies, through messages. |
+| Syntax highlighting, spell checking, search indexes | |
+
+**Tricky follow-ups**
+
+- **Does `async`/`await` stop the freeze?** No. `await` only frees the thread while
+  waiting. The calculation between two `await`s still blocks.
+- **The API was fast, so why is it slow?** Look at what happens after the response
+  arrives: parsing, mapping and sorting a large payload, then rendering it.
+- **How does a worker talk to the page?** With `postMessage` in both directions. The data
+  is copied. Large binary data can be transferred instead of copied, by passing it as a
+  transferable `ArrayBuffer`.
+- **What can a worker not do?** Use `document`, `window` or React state. It posts a
+  result, and the page calls `setState`.
+- **In a bundler.** `new Worker(new URL('./sum.worker.ts', import.meta.url), { type:
+  'module' })`. A library such as Comlink makes the worker look like an async function.
+- **Web Worker vs service worker.** A Web Worker does calculations for one page. A
+  service worker is a network proxy shared by all pages of the site.
+- **How do you yield without a worker?** `await new Promise(resolve =>
+  setTimeout(resolve))` between chunks, or `scheduler.yield()` where it is supported.
+- **Which metric shows this to real users?** INP, Interaction to Next Paint.
+
+Related: the event loop in [J2](01-javascript.md), batching DOM updates in J26, and
+1 lakh records in [W6](09-web-apis-and-production.md).
 
 ---
 

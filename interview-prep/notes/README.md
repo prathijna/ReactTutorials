@@ -23,6 +23,12 @@ flowchart LR
   J --> K[Extras and rapid fire<br/>20]
 ```
 
+## Part 0 — Start here if the language basics feel shaky
+
+| # | Page | You should be able to explain |
+|---|---|---|
+| 00 | [JavaScript basics from scratch](00-javascript-basics-from-scratch.md) | Variables, types, coercion, functions, scope, closures, `this`, objects, every array method, classes, async, errors, modules, DOM events |
+
 ## Part 1 — How the web and the browser work
 
 | # | Page | You should be able to explain |

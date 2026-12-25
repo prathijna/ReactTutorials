@@ -5,6 +5,7 @@
 - [Final interview revision guide](FINAL-REVISION.md): basics, commonly tested questions, coding patterns, project defence, last-day checklist and readiness gates.
 - [9-stage interview roadmap](stages/README.md): URL to pixels → JS trivia and polyfills → async implementations → coding questions → component LLD → optimized components → state and frameworks (apply here) → HLD → senior decisions and deployment. Each stage has a learning ladder, practice set and exit gate.
 - [Frontend engineering notes](notes/README.md): 20 ordered pages from how the web, browser and JS engine work, through the event loop and the language, to DOM/device APIs, React internals, architecture, SPA/MPA, backend communication, micro-frontends and scaling.
+- [Interview experiences](interview-experiences/README.md): 176 questions other candidates were actually asked, split into JavaScript, HTML and CSS, React, web and production, coding, project and [system design](interview-experiences/system-design/README.md), with repeat counts, spoken answers, tested examples and tricky follow-ups. Revisit the day before each interview.
 - [Offline practice dashboard](practice/index.html): searchable recall cards, answer reveal, self-ratings, saved progress, progress export and a timed mock mode. Open in a browser; no install, account or network needed.
 - [Study plan](PLAN.md): realistic daily workload and a four-week sequence.
 - [Coding exercises and rubric](machine-coding/README.md): intentionally unfinished starters; core scope is separated from stretch goals.
@@ -27,6 +28,8 @@ interview-prep/
 ├── PLAN.md                   <- 4-week schedule + daily ritual + tracker
 ├── stages/                   <- 9 interview stages with ladders, practice sets and exit gates
 ├── notes/                    <- 20 ordered concept pages: browser → language → apps → scale
+├── interview-experiences/    <- real interview questions: repeat counts, answers, tested examples
+│   └── system-design/        <- how to answer a design round, worked designs, architecture questions
 ├── question-bank/
 │   ├── 01-javascript.md
 │   ├── 02-typescript.md
